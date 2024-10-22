@@ -1,0 +1,160 @@
+HOTBAR_ITEMS:
+  QUEUE_JOIN_UNRANKED:
+    MATERIAL: "LEGACY_IRON_SWORD"
+    DURABILITY: 0
+    SLOT: 0
+    NAME: "&d&lUnranked Queue"
+    LORE: []
+    ENABLED: true
+  QUEUE_JOIN_RANKED:
+    MATERIAL: "LEGACY_DIAMOND_SWORD"
+    DURABILITY: 0
+    SLOT: 1
+    NAME: "&a&lRanked Queue"
+    LORE: []
+    ENABLED: true
+  QUEUE_LEAVE:
+    MATERIAL: "INK_SAC"
+    DURABILITY: 1
+    SLOT: 0
+    NAME: "&c&lLeave Queue"
+    LORE: []
+    ENABLED: true
+  PARTY_EVENTS:
+    MATERIAL: "LEGACY_DIAMOND_SWORD"
+    DURABILITY: 0
+    SLOT: 8
+    NAME: "&a&lParty Events"
+    LORE: []
+    ENABLED: true
+  PARTY_CREATE:
+    MATERIAL: "LEGACY_NAME_TAG"
+    DURABILITY: 0
+    SLOT: 4
+    NAME: "&d&lCreate Party"
+    LORE: []
+    ENABLED: true
+  PARTY_DISBAND:
+    MATERIAL: "INK_SAC"
+    DURABILITY: 1
+    SLOT: 0
+    NAME: "&c&lDisband Party"
+    LORE: []
+    ENABLED: true
+  PARTY_LEAVE:
+    MATERIAL: "INK_SAC"
+    DURABILITY: 1
+    SLOT: 0
+    NAME: "&c&lLeave Party"
+    LORE: []
+    ENABLED: true
+  PARTY_INFORMATION:
+    MATERIAL: "LEGACY_SKULL_ITEM"
+    DURABILITY: 3
+    SLOT: 4
+    NAME: "&6&lParty Information"
+    LORE: []
+    ENABLED: true
+  OTHER_PARTIES:
+    MATERIAL: "LEGACY_CHEST"
+    DURABILITY: 0
+    SLOT: 1
+    NAME: "&d&lOther Parties"
+    LORE: []
+    ENABLED: true
+  KIT_EDITOR:
+    MATERIAL: "LEGACY_BOOK"
+    DURABILITY: 0
+    SLOT: 1
+    NAME: "&d&lKit Editor"
+    LORE: []
+    ENABLED: true
+  SPECTATE_STOP:
+    MATERIAL: "INK_SAC"
+    DURABILITY: 1
+    SLOT: 8
+    NAME: "&c&lStop Spectating"
+    LORE: []
+    ENABLED: true
+  VIEW_INVENTORY:
+    MATERIAL: "LEGACY_BOOK"
+    DURABILITY: 0
+    SLOT: 1
+    NAME: "&6&lView Inventory"
+    LORE: []
+    ENABLED: true
+  EVENT_JOIN:
+    MATERIAL: "LEGACY_NETHER_STAR"
+    DURABILITY: 0
+    SLOT: 3
+    NAME: "&d&lJoin Event"
+    LORE: []
+    ENABLED: true
+  EVENT_LEAVE:
+    MATERIAL: "LEGACY_NETHER_STAR"
+    DURABILITY: 0
+    SLOT: 8
+    NAME: "&d&lLeave Event"
+    LORE: []
+    ENABLED: true
+  MAP_SELECTION:
+    MATERIAL: "LEGACY_MAP"
+    DURABILITY: 0
+    SLOT: 4
+    NAME: "&f» &6&l%MAP% &f«"
+    LORE: []
+    ENABLED: true
+  REMATCH_REQUEST:
+    MATERIAL: "LEGACY_BLAZE_POWDER"
+    DURABILITY: 0
+    SLOT: 2
+    NAME: "&2&lRequest Rematch"
+    LORE: []
+    ENABLED: true
+  REMATCH_ACCEPT:
+    MATERIAL: "LEGACY_DIAMOND"
+    DURABILITY: 0
+    SLOT: 2
+    NAME: "&d&lAccept Rematch"
+    LORE: []
+    ENABLED: true
+  KIT_SELECTION:
+    MATERIAL: "LEGACY_ENCHANTED_BOOK"
+    DURABILITY: 0
+    SLOT: 0
+    NAME: "&f» &6&l%KIT% &f«"
+    LORE: []
+    ENABLED: true
+
+CUSTOM_ITEMS:
+  # Custom items that can be used in the hotbar
+  # You can add as many as you want
+  # The key is the name of the item
+  # The value is the item's material
+  # You can also add a durability value
+  # Example:
+  #   MY_CUSTOM_ITEM:
+  #     STATE: LOBBY
+  #     MATERIAL: "DIAMOND_SWORD"
+  #     DURABILITY: 0
+  #     NAME: "&6&lMy Custom Item"
+  #     COMMAND: "mycommand"
+  #     LORE:
+  #       - "&7This is a custom item"
+  #       - "&7that you can use in the hotbar"
+  #       - "&7to perform a specific action"
+  #       - "&7or open a menu"
+  #       - "&7or anything else you want"
+  #       - "&7to do with it"
+  #       - "&7"
+  #       - "&7Right click to use"
+  FLY:
+    STATE: LOBBY
+    MATERIAL: "FEATHER"
+    DURABILITY: 0
+    SLOT: 8
+    NAME: "&e&lFly"
+    COMMAND: "fly"
+    LORE:
+      - "&7Right click to toggle fly mode"
+    ENABLED: false

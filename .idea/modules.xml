@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/Loader-CrystalVizier/Loader-CrystalVizier.iml" filepath="$PROJECT_DIR$/Loader-CrystalVizier/Loader-CrystalVizier.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Loader-Lotus/Lotus.iml" filepath="$PROJECT_DIR$/Loader-Lotus/Lotus.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Seraphim.iml" filepath="$PROJECT_DIR$/Seraphim.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,185 @@
+JOIN_MESSAGE:
+  - "&d&m--------------------------------------------"
+  - "       &f&lWelcome to &d&lPractice"
+  - " "
+  - " &d&l* &d&lWebsite&f: resonos.studio"
+  - " &d&l* &d&lStore&f: store.resonos.studio"
+  - " &d&l* &d&lDiscord&f: discord.resonos.studio"
+  - "&d&m--------------------------------------------"
+
+QUEUE:
+  UNRANKED:
+    JOIN_UNRANKED:
+      - " "
+      - "&e&lUnranked {kit}"
+      - " &e• Ping Range: &d[{ping-range}]"
+      - " &7&o Searching for a match..."
+      - " "
+    REPEAT_JOIN_UNRANKED:
+      - " "
+      - "&e&lUnranked {kit}"
+      - " &e• Ping Range: &d[{ping-range}]"
+      - " &7&o Searching for a match..."
+      - " "
+    LEAVE_UNRANKED:
+      - " "
+      - "&c&lLeft Uranked {kit}"
+      - " &7&o You are no longer searching for a match."
+      - " "
+  RANKED:
+    JOIN_RANKED:
+      - " "
+      - "&e&lRanked {kit}"
+      - " &e• Ping Range: &d[{ping-range}]"
+      - " &e• Your Elo: &d[{elo}]"
+      - " &7&o Searching for a match..."
+      - " "
+    LEAVE_RANKED:
+      - " "
+      - "&c&lLeft Ranked {kit}"
+      - " &7&o You are no longer searching for a match."
+      - " "
+    RANGE_INCREMENT:
+      - " "
+      - "&e&lRanked {kit}"
+      - " &e• Ping Range: &d[{ping-range}]"
+      - " &e• Elo Range: &d[{min} -> {max}]"
+      - " &7&o Searching for a match..."
+      - " "
+
+MATCH:
+  GIVE_KIT: "&fGiving you the &d{0} &fkit."
+  ENDERPEARL_COOLDOWN: "&cEnderpearl cooldown: &e{0} &esecond{1}."
+  ENDERPEARL_COOLDOWN_EXPIRED: "&aYour enderpearl cooldown has expired!"
+  START_SPECTATING: "&fYou are spectating {0}{1} &dvs {2}{3}"
+  START_SPECTATING_RANKED: "&fYou are spectating {0}{1} &f({2}) &dvs {3}{4} &f({5})"
+  NOW_SPECTATING: "&d{0} &fis now spectating."
+  NO_LONGER_SPECTATING: "&d{0} &fis no longer spectating."
+  PLAYING_ARENA: "&fYou are playing on arena &d{0}."
+  START_TIMER: "&fThe match starts in &d{0} second{1}..."
+  STARTED:
+    1V1:
+      - " "
+      - "&e&l{type} Match"
+      - " &e• Map: &d{arena}"
+      - " &e• Opponent: &c{opponent}"
+      - " &e• Ping: &c{opponent-ping}"
+      - " "
+    #TEAM: (SOON)
+    #  - " "
+    # - "&e&l{type} Match"
+    #  - " &e• Map: &d{arena}"
+    #  - " &e• Opponents: &c{opponents}"
+    #  - " "
+
+  END_WINNER_INVENTORY: "&aWinner{0}: "
+  END_LOSER_INVENTORY: "&cLoser{0}: "
+  END_DETAILS:
+    - " "
+    - "&e&lMatch Results &7(click to view)"
+    - "%INVENTORIES%"
+    - "%ELO_CHANGES%"
+    - " "
+  CLICK_TO_VIEW_NAME: "&d{0}"
+  CLICK_TO_VIEW_HOVER: "&dClick to view &d{0}&d''s inventory."
+  ELO_CHANGES:
+    - "&e&oELO Changes: &a{0} +{1} ({2}) &c{3} +{4} ({5})"
+  PLAYER_KILLED: "{0} &fwas slain by {1}&f."
+  #PLAYER_DIED: "&d{0} &fdied."
+  ROUNDS_TO_WIN: ""
+  MAX_BUILD_HEIGHT: "&cYou have reached the maximum build height."
+  BUILD_OUT_OF_BOUNDS: "&cYou cannot build outside of the arena!"
+
+KIT_EDITOR:
+  START_RENAMING: "&fNow renaming &d{0}&f... &aEnter the new name now. &c&o(Chat colors work)"
+  RENAMED: "&fYou've renamed your &d{0} &fkit to &d{1}&f."
+  NAME_TOO_LONG: "&cKit name cannot be more than 16 characters long."
+
+PARTY:
+  HELP:
+    - "&8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - "&d&lParty Help "
+    - " "
+    - " &d/party create &8- &7Create a party"
+    - " &d/party disband &8- &7Disband your party"
+    - " &d/party leave &8- &7Leave your party"
+    - " &d/party join <name> &8- &7Join a party"
+    - " &d/party kick <player> &8- &7Kick a member"
+    - " &d/party open &8- &7Make your party open"
+    - " &d/party close &8- &7Make your party closed"
+    - " &d/party chat <msg> &8- &7Send a chat message"
+    - " &8&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  CREATE: "&fYou have &dcreated &fa Party! "
+  DISBAND: "&fYou party has been &ddisbanded! "
+  INVITE:
+    - "&d{1} &finvited you to their party! "
+    - "%CLICKABLE% &fClick here or type &d/party join {0} &fto accept."
+  INVITE_HOVER: "&fClick to accept."
+  INVITE_BROADCAST: "&d{0} &finvited to your party!"
+  JOIN: "&d{0} &fjoined your party!"
+  LEAVE: "&d{0} &fhas {1} your party."
+  PRIVACY_CHANGE: "&fParty privacy set to &d{0}&d."
+  CHAT_PREFIX: "&8[&dParty&8] &r"
+  NOT_LEADER: "&cYou are not the leader of the party."
+
+EVENT:
+  HELP:
+    - "&f&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+    - "&f  Event Help "
+    - "&d/events &8- &7Show events that can be hosted"
+    - "&d/event host <type> &8- &7Host an event by name"
+    - "&d/event info &8- &7Show active event information"
+    - "&d/event join &8- &7Join the event"
+    - "&d/event leave &8- &7Leave the event"
+    - "&f&m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+  JOIN_BROADCAST:
+    - "&f███████"
+    - "&f██&d███&f██"
+    - "&f██&d█&f████  &d🌟&l[{0} Event]"
+    - "&f██&d███&f██  &d{1} &fis hosting an event!"
+    - "&f██&d█&f████  &r&a&lClick to join!"
+    - "&f██&d███&f██"
+    - "&f███████"
+  JOIN_HOVER: "&fClick to join,"
+  PLAYER_JOIN: "&f[&a🌟 Event&f] &d{0} &ajoined the event. &f&o({1}/{2})"
+  PLAYER_LEAVE: "&f[&a🌟 Event&f] &d{0} &cleft the event. &f&o({1}/{2})"
+  PLAYER_VOTE: "&f[&a🌟 Event&f] &d{0} &evoted for &a{1} &emap. &f&o({2} votes)"
+  ROUND_START: "&f[&a🌟 Event&f] &c{1} &fvs &c{2}"
+  ROUND_START_TIMER: "&f[&a🌟 Event&f] &aRound {0} &dstarts in &a{1} {2}&d."
+  ROUND_ELIMINATION: "&f[&a🌟 Event&f] &a{0} &d{1} eliminated."
+  ROUND_OPPONENT: "&f[&a🌟 Event&f] &dYour Opponent{0}: &a{1}"
+  STARTED:
+    - "&f[&a🌟 Event&f] &a{0} &dhas started. &f&o({1}/{2})"
+  FINISHED:
+    - "&f███████"
+    - "&f██&4███&f██"
+    - "&f██&4█&f████  &f🌟&l[{0} Event]"
+    - "&f██&4███&f██  &r{1} won the event!"
+    - "&f██&4█&f████  &r🌟&lGood game!"
+    - "&f██&4███&f██"
+    - "&f███████"
+  ALREADY_STARTED: "&cThe event has already started."
+  CANCELLED: "&4The event has been cancelled by an Administrator."
+  ALREADY_VOTED: "&cYou have already voted for this map."
+  MAP_DOES_NOT_EXIST: "&cA map with that name does not exist."
+DUEL:
+  SENT: "&fYou sent a &d{0} &fduel request to &d{1} &fon arena &d{2}."
+  SENT_PARTY: "&fYour party sent a &d{0} &fduel request to &d{1}&f''s party &8(&d{2}&8) &fon arena &d{3}."
+  RECEIVED:
+    - "&d{1} &fsent you a &d{0} &fduel request on arena &d{2}."
+    - "%CLICKABLE%"
+  RECEIVED_PARTY:
+    - "&d{1}&f''s party &8(&d{2}&8) &fsent your party a &d{0} &fduel request on arena &d{3}."
+    - "%CLICKABLE%"
+  RECEIVED_HOVER: "&fClick to accept this duel request."
+  RECEIVED_CLICKABLE: "&aClick here &for type &d/duel accept {0} &fto accept."
+
+REMATCH:
+  SENT_REQUEST:
+    - "&fYou have sent &d{0} &fa rematch on arena &d{1}."
+  RECEIVED_REQUEST:
+    - "&d{0} &fhas sent you a rematch on arena &d{1}."
+    - "&aClick here or type &d/rematch &fto accept the request."
+  RECEIVED_REQUEST_HOVER: "&fClick to accept."
+ARROW_DAMAGE_INDICATOR: "&f[&d&lArrow Range &d({0})&f] &d{1} &dis now at &c{2}&4{3}&d."
+VIEWING_INVENTORY: "&fYou are viewing &d{0}&d''s inventory..."

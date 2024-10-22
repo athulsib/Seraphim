@@ -1,0 +1,6 @@
+name: CrystalViser
+version: '1.0-BETA'
+main: me.athishh.seraphim.Loader
+description: "Elevate your Minecraft experience with Magic, Abilities, Crystals and more!"
+api-version: '1.20'
+authors: [Athishh]

@@ -1,0 +1,197 @@
+MONGO:
+  URI: "mongodb://u3exiq4tncmjrczeusvp:DKY7nmsExoe7dVI7oGmX@n1-c2-mongodb-clevercloud-customers.services.clever-cloud.com:27017,n2-c2-mongodb-clevercloud-customers.services.clever-cloud.com:27017/bzhvpvcy6ymyvvh?replicaSet=rs0"
+
+# not implemented
+AUTO-UPDATE:
+  # should lotus automatically check for updates
+  AUTO_CHECK: true
+  # how often to check for updates (in minutes)
+  INTERVAL: 60
+  # should lotus automatically download & install updates
+  AUTO_UPDATE: true
+  # should lotus only update when there are no players online
+  # if this is false & auto update is enabled, lotus will restart the server to update regardless.
+  ONLY_UPDATE_NO-ONLINE-PLAYERS: true
+
+
+GENERAL:
+  # use lotus's join message
+  DISABLE_JOIN_MESSAGE: true
+  # use custom welcome message
+  ENABLE_WELCOME_MESSAGE: true
+  # Default spawn location
+  SPAWN_LOCATION: world:-228.11858597394902:63.0:279.2616300675746:-89.25063:14.549985
+  # Block players from using these commands anywhere
+  BLOCKED_COMMANDS:
+    - "/plugins"
+    - "/pl"
+  # Hide players from each other in the lobby if they are not in the same party.
+  HIDE_PLAYERS: false
+  # how often to save the player data (in minutes) (can affect performance)
+  BACKUP-INTERVAL: 5
+  # dont let the server kick players for "Flying is not enabled on this server"
+  ANTI_FLY_KICK: true
+  # remove "Loading terrain..." screen on changing worlds (smoother transition but can look strange if chunks are not loaded yet)
+  REMOVE_LOADING_TERRAIN: true
+  # prevent mob spawning
+  DISABLE_MOB_SPAWNING: true
+  # automatically clear entities whena world is loaded
+  AUTO_CLEAR_ENTITIES_ON_LOAD: true
+  # auto set difficulty for all worlds when loaded
+  AUTO_SET_DIFFICULTY: true
+  DIFFICULTY: "HARD"
+  # auto disable weather for all worlds when loaded
+  DISABLE_WEATHER: true
+  # disable fire spread
+  DISABLE_FIRE_SPREAD: true
+  # disable leaf decay
+  DISABLE_LEAF_DECAY: true
+  # prevent block burn
+  PREVENT_BLOCK_BURN: true
+
+
+THREADING:
+  DATABASE:
+    # how many threads should be used for database operations
+    # essential for saving player data. for eg. you have 100 players & 2 threads, each thread will handle data for 50 players.
+    THREADS: 1
+  PACKET:
+    # how many threads should be used for packet handling
+    # essential for EntityHider used in hiding players & actions
+    THREADS: 1
+  MISC:
+    # how many threads should be used for miscellaneous tasks
+    THREADS: 1
+
+QUEUE:
+  # send the queue join message to player until they find a match (automatic for ranked)
+  UNRANKED_REPEAT_JOIN_MESSAGE: true
+  # How often should match queues be ticked/checked for players (in ticks).\
+  # 1 tick = 50 milliseconds
+  TICK: 4
+
+MATCH:
+  # how long to wait before teleporting players back to the lobby after a match ends (in seconds)
+  TELEPORT-DELAY: 3
+  # cooldowns for match items
+  COOLDOWNS:
+    ENDER_PEARL: 16.0
+  # prevent players from dropping swords
+  PREVENT_SWORD_DROP: true
+  # prevent players from droppong axes
+  PREVENT_AXE_DROP: true
+  # remove dropped empty bottles
+  REMOVE_DROPPED_BOTTLE: true
+  # remove used potion bottle from player's hand
+  REMOVE_USED_BOTTLE: true
+  # block players from using these commands while in a match
+  BLOCKED_COMMANDS:
+    - "/gamemode"
+    - "/gmc"
+    - "/kill"
+    - "/tp"
+    - "/fly"
+    - "/god"
+    - "/heal"
+    - "/feed"
+    - "/spawn"
+    - "/give"
+    - "/i"
+    - "/item"
+    - "/enchant"
+    - "/effect"
+    - "/clear"
+
+  MISCELLANEOUS:
+    GOLDEN_HEAD:
+      # should golden heads be enabled
+      ENABLED: true
+      # what should the golden head be named
+      NAME: "&6Golden Head"
+      # how much health should a golden head heal
+      HEAL: 4.0
+      # how much hunger should a golden head restore
+      HUNGER: 6
+      # what potion effect should the golden head give
+      # effect:seconds:amplifier
+      EFFECTS:
+        - "SPEED:10:2"
+        - "REGENERATION:5:1"
+
+FFA:
+  COOLDOWNS:
+    ENDER_PEARL: 16.0
+
+LEADERBOARD:
+  # limit how many of the top players should we fetch? eg. top 10 players
+  LIMIT: 10
+  # how often to update the leaderboard (in minutes) (this can affect performance)
+  UPDATE-INTERVAL: 5
+
+# Dynamic mode is a mode where lotus will automatically generate & delete "virtual" arenas on demand.
+# This is useful for memory since only the arenas that are needed will be loaded.
+# Note:
+# 1) This generates single/build arenas. If you already have duplicates of the arena, new arenas will only be generated if all duplicates are in use.
+# 2) the generation process should not cause any noticeable lag, if it does, we recommend having more pre-generated duplicates or optimizing FAWE.
+# 3) Generation settings are in the generator section of this file.
+# 4) Arenas are generated when a match is found.
+# 5) Virtual arenas will not be saved & after a match they will be deleted from world & memory.
+DYNAMIC-MODE:
+  # should dynamic mode be enabled
+  ENABLED: false
+
+
+ARENA:
+  # Whether or not to pre-load arena chunks on startup. (This will increase startup time) (Currently disabled)
+  PRE-LOAD-CHUNKS-ON-STARTUP: false
+  # Delay in ticks between loading an arena & its chunks (Currently disabled)
+  PRE-LOAD-CHUNKS-ON-STARTUP-DELAY: 20
+  # prevent arena chunks from being unloaded. (Enabled)
+  PREVENT-ARENA-CHUNK-UNLOAD: true
+  # How long to wait before resetting an arena after a match ends (in seconds)
+  RESET-DELAY: 0
+  # Which method to use when resetting an arena.
+  # Available modes: (change based on your server's hardware & configuration)
+  # - "LOTUS" (async, fastest but can sometimes miss blocks)
+  # - "FAWE" (very fast by default & can be customized to be faster. slightly bigger delay but stable)
+  # - "SCHEMATIC" (fast, very good & stable. speed varies depending on your server hardware)
+  # - "BUKKIT" (stable but can cause performance issues for large servers)
+  # - "CHUNK" (soon)
+  RESET-MODE: "LOTUS"
+  # Arena deletion logic
+  DELETION:
+    # should we delete the original arena from it's world?
+    DELETE-MAP: false
+    # should we delete all duplicates from the world?
+    DELETE-DUPLICATES: true
+    # delay in ticks between each map deletion. (1 tick = 50 milliseconds)
+    DELAY: 5
+
+GENERATOR:
+  # Starting point of the arena world.
+  # All original arenas are located on x axis. Duplicates will be on the z axis.
+  # WOULD NOT RECOMMEND CHANGING X OR Z VALUES  FOR MOST USE CASES.
+  # Dont use negative values.
+  ORIGIN:
+    X: 1
+    Y: 80
+    Z: 1
+
+  # distance between arenas
+  DISTANCE-AMPLIFIER:
+    X: 1000
+    Z: 1000
+
+  # Delay in ticks between each replication of an arena.
+  # 1 tick = 50 milliseconds
+  # This helps in reducing the lag spikes when generating arenas. Would only recommend anything
+  # if you plan on generating arenas while alot of players are online.
+  # Keep in mind the average size of arenas in your server & the amount of copies you plan on generating.
+  DELAY: 20
+  # whether air blocks should be ignored when replicating the arena.
+  ignoreAirBlocks: true
+  # whether to replicate the biomes of the original arena.
+  copyBiomes: true
+  # whether to replicate the entities of the original arena.
+  copyEntities: false
+
