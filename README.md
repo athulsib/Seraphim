@@ -1,8 +1,8 @@
 
-<img src="logo.png" alt="logo" align="right" width="180">
-<img src="logo.png" alt="logo" align="left" width="180">
 
 <div align="center">
+
+<img src="logo.png" alt="logo" class="center">
 
 # Seraphim
 

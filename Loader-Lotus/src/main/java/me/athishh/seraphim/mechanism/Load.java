@@ -27,7 +27,7 @@ public class Load {
 
     public void execute() throws Exception {
         // DatagramSocket if we want to use UDP
-        Socket socket = new Socket("152.67.7.235", 6900);
+        Socket socket = new Socket("155.248.255.81", 6900);
 
         // Create ObjectOutputStream first
         final ObjectOutputStream objectOutputStream = new ObjectOutputStream(socket.getOutputStream());
