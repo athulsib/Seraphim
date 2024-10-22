@@ -106,6 +106,8 @@ because they are encrypted using AES with a shared secret key that is securely e
 
 ## TODO
 - [x] Add Server side hash verification for loader
+- [ ] Config System
+- [ ] Logging System
 - [ ] Add loader verification from plugin
 - [ ] make plugin itself do more security checks (anti tamper, anti debug, verify with server, etc..)
 - [x] Self Encryption & Self destruct on unsafe environment
@@ -122,3 +124,10 @@ because they are encrypted using AES with a shared secret key that is securely e
 - [ ] Public Key Infrastructure (PKI), Similar to Swift banking system
 - [ ] Look into using [Bouncy Castle](https://www.bouncycastle.org/java.html)
 - [ ] Make plugin have silent security thread that actively checks for tampering
+- [ ] Add more security checks to loader
+- [ ] Move to Rust based loader?
+- [ ] Look into VM Protect
+- [ ] Look into Themida
+- [ ] Look into natives/dlls (only windows though?)
+- [ ] Look into Byte based plugin loading instead of fake-plugin
+- [ ] Reverse engineer other loader systems to figure out what they do.
