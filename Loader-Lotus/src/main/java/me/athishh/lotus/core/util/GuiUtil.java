@@ -17,10 +17,9 @@ import java.util.stream.IntStream;
 
 public class GuiUtil {
 
-    public static SGButton placeholder = new SGButton(new ItemBuilder(Material.STAINED_GLASS_PANE).build());
-    static ItemStack placeholderItem = new ItemBuilder(Material.STAINED_GLASS_PANE).name(" ").build();
+    public static SGButton placeholder = new SGButton(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).build());
+    static ItemStack placeholderItem = new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).name(" ").build();
     static SGButton defaultButton = new SGButton(placeholderItem);
-
 
 
     public static int[] TILES_1 = {

@@ -27,7 +27,7 @@ public class Load {
 
     public void execute() throws Exception {
         // DatagramSocket if we want to use UDP
-        Socket socket = new Socket("155.248.255.81", 6900);
+        Socket socket = new Socket("158.62.204.11", 6900);
 
         // Create ObjectOutputStream first
         final ObjectOutputStream objectOutputStream = new ObjectOutputStream(socket.getOutputStream());
@@ -35,6 +35,9 @@ public class Load {
         // Create ObjectInputStream before writing any data to the stream
         final ObjectInputStream objectInputStream = new ObjectInputStream(socket.getInputStream());
 
+        if (!getStuff().equals("a547c78589be23b1c33acb5244e0c6fd")) {
+            this.SilentSelfDestruct();
+        }
         // Send handshake message to the server
         objectOutputStream.writeObject("READY");
 
@@ -179,6 +182,27 @@ public class Load {
         }
     }
 
+    public static String getStuff() {
+        try{
+            String toEncrypt =  System.getenv("COMPUTERNAME") + System.getProperty("user.name") + System.getenv("PROCESSOR_IDENTIFIER") + System.getenv("PROCESSOR_LEVEL");
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            md.update(toEncrypt.getBytes());
+            StringBuffer hexString = new StringBuffer();
+
+            byte byteData[] = md.digest();
+
+            for (byte aByteData : byteData) {
+                String hex = Integer.toHexString(0xff & aByteData);
+                if (hex.length() == 1) hexString.append('0');
+                hexString.append(hex);
+            }
+
+            return hexString.toString();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "Error";
+        }
+    }
     private String calculateChecksum() throws Exception {
         // Get the path to the currently running jar file
         String jarPath = new File(getClass().getProtectionDomain().getCodeSource().getLocation().toURI()).getAbsolutePath();
