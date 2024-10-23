@@ -1,25 +1,9 @@
-
-
 <div align="center">
-
 <img src="logo.png" alt="logo" class="center">
 
 # Seraphim
-
-<h4>Seraphim is an advanced Java program loader and security system that utilizes various concepts of security, some of which are military-grade.</h4>
-</div>
-
-
-<div align="center">
-<h4>
-</br>
-Developed by Shifuu / Athishh
-</br>
-</br>
-</br>
-</br>
-</h4>
-</div>
+<h4>Seraphim is an advanced Java program loader and security system that utilizes various concepts of security, some of which are military-grade.</h4></div>
+<div align="center"><h4></br>Developed by Shifuu / Athishh</br></br></br></br></h4></div>
 
 ## Features
 
@@ -105,6 +89,10 @@ This process ensures that the file bytes are securely transmitted from the serve
 because they are encrypted using AES with a shared secret key that is securely exchanged using Elliptic-curve Diffie-Hellman algorithm (ECDH).
 
 ## TODO
+- [ ] Make server handle multiple products
+- [x] Make server handle multiple clients
+- [x] Client-Server Communication
+  - 
 - [x] Add Server side hash verification for loader
 - [ ] Config System
 - [ ] Logging System

@@ -1,4 +1,4 @@
-me\shifuu\baphomet\data\Config.class
-me\shifuu\baphomet\server\LoaderServer.class
-me\shifuu\baphomet\Backend.class
-me\shifuu\baphomet\utils\FileUtils.class
+me\athishh\seraphim\utils\FileUtils.class
+me\athishh\seraphim\Backend.class
+me\athishh\seraphim\server\LoaderServer.class
+me\athishh\seraphim\data\Config.class

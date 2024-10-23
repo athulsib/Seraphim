@@ -35,6 +35,7 @@ public final class Loader extends JavaPlugin {
                 .bStats(false);
         PacketEvents.getAPI().load();
     }
+
     @Override
     public void onEnable() {
         INSTANCE = this;
@@ -64,18 +65,15 @@ public final class Loader extends JavaPlugin {
         final long start = System.currentTimeMillis();
 
         try {
-            Load logic = new Load();
-            logic.execute();
-        } catch (final Exception exception) {
-            exception.printStackTrace(System.err);
-            log("&cAttempted to load but failed, shutting down...");
-            setEnabled(false);
-            return;
+            Load load = new Load();
+            load.execute();
+            log("&aLotus has been loaded successfully, process took " + (System.currentTimeMillis() - start) + "ms.");
+            scheduler = UniversalScheduler.getScheduler(this);
+            CommandHandler.setPlugin(this);
+            injectedPlugin.onEnable();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        log("&aLotus has been loaded successfully, process took " + (System.currentTimeMillis() - start) + "ms.");
-        scheduler = UniversalScheduler.getScheduler(this);
-        CommandHandler.setPlugin(this);
-        injectedPlugin.onEnable();
     }
 
     @Override
@@ -95,7 +93,7 @@ public final class Loader extends JavaPlugin {
     }
 
     public static void log(String message) {
-        Bukkit.getConsoleSender().sendMessage(CC.translate("&7[&4Seraphim&7] &c" + message));
+        Bukkit.getConsoleSender().sendMessage(CC.translate("&e[&fSeraphim&e] &f" + message));
     }
 
 }

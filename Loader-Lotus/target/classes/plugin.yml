@@ -1,4 +1,4 @@
-main: me.shifuu.baphomet.Loader
+main: me.athishh.seraphim.Loader
 name: Lotus
 version: ${project.version}
 api-version: 1.20
