@@ -11,8 +11,7 @@
     <modules>
         <module>Base</module>
         <module>Backend</module>
-        <module>Loader-Lotus</module>
-        <module>Loader-CrystalVizier</module>
+        <module>Loader</module>
     </modules>
 
     <properties>

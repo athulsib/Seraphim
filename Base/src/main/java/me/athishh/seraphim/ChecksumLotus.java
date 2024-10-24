@@ -13,7 +13,7 @@ public class ChecksumLotus {
 
     public static void main(String[] args) throws Exception {
         // just for me to calculate and put in server after compiling
-        String filePath = "C:\\Users\\Athishh\\Documents\\Github\\Seraphim\\Loader-Lotus\\target\\Lotus-1.0-SNAPSHOT.jar-out.jar";
+        String filePath = "C:\\Users\\Athishh\\Documents\\Github\\Seraphim\\Loader\\target\\Loader-1.0.jar-out.jar";
         System.out.println("Checksum (SHA-256): " + calculateChecksum(filePath));
     }
 

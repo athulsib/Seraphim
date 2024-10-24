@@ -20,7 +20,7 @@
                         <manifest>
                             <addClasspath>true</addClasspath>
                             <classpathPrefix>lib/</classpathPrefix>
-                            <mainClass>me.athishh.seraphim.Backend</mainClass>
+                            <mainClass>me.athishh.seraphim.Main</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
@@ -39,7 +39,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>me.athishh.seraphim.Backend</mainClass>
+                            <mainClass>me.athishh.seraphim.Main</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
