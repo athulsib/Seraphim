@@ -119,3 +119,4 @@ because they are encrypted using AES with a shared secret key that is securely e
 - [ ] Look into natives/dlls (only windows though?)
 - [ ] Look into Byte based plugin loading instead of fake-plugin
 - [ ] Reverse engineer other loader systems to figure out what they do.
+
