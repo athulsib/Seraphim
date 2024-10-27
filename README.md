@@ -8,11 +8,12 @@
 Next Generation of Seraphim. The Aim of Seraphim is to be the one of the most secure anti-piracy systems in the Industry in this generation or next.
 
 **Combined efforts of:**
-- **Athish** _@ResonosStudios_
-- **AkramLZ** _@MakeraGames_
-- **Brownie** _@qTechnologies_
-- **Micartey/Clientastisch** _@jCloak_
-- **VishalPJ** _@ResonosStudios_
+
+**Athish** _@ResonosStudios_\
+**AkramLZ** _@MakeraGames_\
+**Brownie** _@qTechnologies_\
+**Micartey** _@jCloak_\
+**VishalPJ** _@ResonosStudios_
 
 **DO NOT SHARE, HINT, OR TALK ABOUT ANY PART OF THIS DOCUMENTATION TO ANYONE. THIS IS STRICTLY CONFIDENTIAL.**\
 I might even consider NDAs for this project in the future 💀
