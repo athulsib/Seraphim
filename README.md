@@ -1,3 +1,9 @@
+
+
+<div align="center">
+
+<img src="assets/seraphim2.gif" alt="logo">
+
 # Seraphim v3.0 
 Next Generation of Seraphim. The Aim of Seraphim is to be the one of the most secure anti-piracy systems in the Industry in this generation or next.
 
@@ -10,6 +16,8 @@ Next Generation of Seraphim. The Aim of Seraphim is to be the one of the most se
 
 **DO NOT SHARE, HINT, OR TALK ABOUT ANY PART OF THIS DOCUMENTATION TO ANYONE. THIS IS STRICTLY CONFIDENTIAL.**\
 I might even consider NDAs for this project in the future 💀
+
+</div>
 
 ## General Principles
 ### Admin Guidelines
