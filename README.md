@@ -135,6 +135,7 @@ also verify it. This way, even if the client removes the check, the server will 
 You can further enhance this by first checkt the TLS certificate of the server to prevent man in the middle attacks" - Micartey. Even though we use
 ECDH for key exchange along with aes keys, we can still add this to make it more secure.
 
+- Implementation of the session key is currently flawed.
 
 
 ## Resources to look into
@@ -145,3 +146,5 @@ ECDH for key exchange along with aes keys, we can still add this to make it more
 - VMProtect
 - [Zeroization](https://www.hypr.com/security-encyclopedia/zeroization)
 - [WhiteBox Cryptography](https://www.hypr.com/security-encyclopedia/whitebox-encryption)
+- https://www.theserverside.com/blog/Coffee-Talk-Java-News-Stories-and-Opinions/jvm-options-java-parameters-command-line-environment-variable-list-xms-xmx-memory
+- https://www.jrebel.com/blog/jvm-options-cheat-sheet
