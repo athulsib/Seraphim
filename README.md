@@ -25,7 +25,7 @@ or that you're not allowed to talk about it.
 
 ### System Design
 - The Server must not trust the client at all. Giving it as minimal control as possible. This way, even if the client is compromised, the server
-can always just cut off the connection & blacklist the client.
+can always just cut off the connection & blacklist the client. (look into [Zero Trust](https://www.hypr.com/security-encyclopedia/zero-trust))
 - Mutual Verification of all components. Each component must verify the other components before proceeding. This way, even if one component is compromised, the other components can still verify it.
 
 ## Proposed Ideas
@@ -131,4 +131,17 @@ however, he might have been thinking about clientside checks. We can just make t
 also verify it. This way, even if the client removes the check, the server will still verify it. 
 (modifying the client will be detected by server & other components, they also have to do it successfully the first try)
 
+- "To make it more secure you shouldn’t use a normal URLClassLoader and define a custom format which you send via an encrypted tcp connection. 
+You can further enhance this by first checkt the TLS certificate of the server to prevent man in the middle attacks" - Micartey. Even though we use
+ECDH for key exchange along with aes keys, we can still add this to make it more secure.
 
+
+
+## Resources to look into
+- [Hypr Security Encyclopedia](https://www.hypr.com/security-encyclopedia)
+- ECDSA VS ECDH VS ECIES
+- PGP
+- Themida
+- VMProtect
+- [Zeroization](https://www.hypr.com/security-encyclopedia/zeroization)
+- [WhiteBox Cryptography](https://www.hypr.com/security-encyclopedia/whitebox-encryption)
