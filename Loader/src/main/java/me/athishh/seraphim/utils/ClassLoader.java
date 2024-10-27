@@ -1,4 +1,4 @@
-package me.athishh.seraphim.util;
+package me.athishh.seraphim.utils;
 
 import me.athishh.seraphim.Seraphim;
 

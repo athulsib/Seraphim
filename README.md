@@ -1,122 +1,84 @@
-<div align="center">
-<img src="logo.png" alt="logo" class="center">
+# Seraphim v3.0 
+Next Generation of Seraphim. The Aim of Seraphim is to be the one of the most secure anti-piracy systems in the Industry in this generation or next.
 
-# Seraphim
-<h4>Seraphim is an advanced Java program loader and security system that utilizes various concepts of security, some of which are military-grade.</h4></div>
-<div align="center"><h4></br>Developed by Shifuu / Athishh</br></br></br></br></h4></div>
+**Combined efforts of:**
+- **Athish** _@ResonosStudios_
+- **AkramLZ** _@MakeraGames_
+- **Brownie** _@qTechnologies_
+- **Micartey/Clientastisch** _@jCloak_
 
-## Features
+**DO NOT SHARE, HINT, OR TALK ABOUT ANY PART OF THIS DOCUMENTATION TO ANYONE. THIS IS STRICTLY CONFIDENTIAL.**\
+I might even consider NDAs for this project in the future 💀
+# Proposed Ideas
 
-### 1) Secure Key Exchange
-Seraphim uses Elliptic-Curve Diffie-Hellman for key exchange. It is a secure way of exchanging cryptographic keys over a public channel.
+<!---## Idea 1
+<img src="assets/seraph.png" alt="logo" class="center">
 
-The beauty of ECDH is that it is a 'key agreement' algorithm, meaning that both the server and client calculate the same shared secret key using
-their private keys and the other's public key. Even though the public keys are exchanged over an insecure channel, it's extremely hard
-for an attacker to derive the shared secret key from the public keys alone. (cuz of the computational power required  & the mathematical
-properties of the elliptic curve and the protocol)
+**Why Even make preloader do checks if its useless/really easy to bypass?**
+- Its to weed out the faggot buyers who leak loader. They give the loader to someone, that other retard attempts to modify loader & then run with the customer's license key.
+We detect it in the primary loader and ban customer. :)
 
-[Read more about ECDH](https://www.educative.io/answers/what-is-the-elliptic-curve-diffie-hellman-algorithm)
+## Idea 2
+A very complex, purely security oriented approach.
+4 Components (Preloader, security checks, Rust Loader, Plugin)
+no more troll oppurtunities
+<img src="assets/seraphimv3_2.png" alt="logo" class="center">
 
-### 2) Encryption
-Seraphim uses [Advanced Encryption Standard (AES)](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard) for encryption. It is a symmetric encryption algorithm, meaning that the same key is used for both encryption and decryption.
-The shared secret established through ECDH is used as the key for AES encryption.
+## Idea 3-->
+Similar to Idea 2, But more control to Server
 
-### 3) Secure Sockets Layer (SSL):
-Seraphim uses [SSL](https://www.cloudflare.com/learning/ssl/what-is-ssl/) sockets for secure communication. It ensures that the data transmitted between the server and  is encrypted and secure.
+<img src="assets/seraphimv3_3.png" alt="logo" class="center">
 
-### 4) Dynamic Class Loading
-Seraphim can load any class file from the server and instantiate it. This allows for [dynamic loading of Java classes](https://en.wikibooks.org/wiki/Java_Programming/Reflection/Dynamic_Class_Loading#:~:text=Dynamic%20Class%20Loading%20allows%20the,lang.) from byte arrays.
+## Components
+### Backend
+- Consists of a state tracker for each client to see at what stage of the auth they're in.
+- Preloader connects to backend with hwid & self checksum, we verify it and then send the Security checker to be loaded.
 
-## How it works
-Seraphim consists of two main components: the `LoaderServer` (backend server) and the `Loader` (client side).
+### Preloader (JAVA)
+Pretty much a loader for the actual Java based loader. Why? its to prevent circulation of even our loader jar in the event
+of a server leak or former staffs leaking files. Just having the loader jar will provoke the curiosity in some faggots to atleast
+see it in a bytecode viewer. we dont even wanna give them the joy of flexing having our loader.
 
-### 1) Backend Server (`LoaderServer`)
-The `LoaderServer` is a server that handles incoming connections and requests to load a requested plugin. process:
+Acts purely as a simple connection auth plugin. Does not do any security checks by itself. Only security related thing it
+includes is a string hwid util. Hence almost no more than basic security equivalent to no loader is handled by it.
 
-- gets set up with a specific port, file name, and main class name. The file name is the name of the file we're sending to ,
-  and the main class name is the main class of the plugin we're injecting.
+Will still be heavily obfuscated to demotivate any wannabe cracker.
 
-- The `startListener` method gets called. This method starts a listener that's waiting for incoming connections.
+**Working**: On load it checks simple hwid & self checksum & sends to server. The server then returns a session key & the Security checker to be loaded.
+the session key is put into system properties. (Importance of session key explained later)
 
-- When a connection is received, the server logs the received connection and gets the output stream variables ready.
+### Security (JAVA)
+The actual java based loader for our plugin. Verifies session & loader checksum with the backend and then runs all Security checks
 
-- sends the main class name to the client.
+#### Checks:
+**Pre:**
+  - Verify Session key
+  - Verify pre-loader checksum
+  - HWID Check (check mismatch on server?)
 
-- gets the file ready to be sent, turns it into bytes, and gets ready to send it.
+**Post**
+ - Anti Agent Checks (agentpath, agentlib, javaagent)
+ - Anti Debugger & Remote Debugger Checks  (Xdebug,jdwp,Xrunjdwp,jdwp=,suspend)  [Learn more.](https://www.baeldung.com/java-application-remote-debugging)
+ - vmDynLibs attach or instrument Check
+ - Anti Histogram checks (PrintClassHistogram)
+ - Anti Memory Dump Checks (dump, heapdump, hprof, jmap, jhat, jstack, jstat, jinfo, jmap, jps, jstat, jstatd, jvisualvm, jconsole, jmc tools)
+ - Anti GC Analysis Checks (verbose:gc, PrintGC, PrintGCDetails, PrintGCTimeStamps, PrintGCDateStamps, PrintHeapAtGC, PrintTenuringDistribution, PrintReferenceGC,
+PrintAdaptiveSizePolicy, PrintPromotionFailure, PrintFLSStatistics, PrintFLSCensus, PrintCMSStatistics, PrintCMSInitiationStatistics, PrintCMSAdaptiveSizePolicy)
 
-- generates an ECDH key pair. This is a secure way of exchanging cryptographic keys over a public channel.
+**Working**: Once the checks are all done, it then connects to the server to get the rust loader.
 
-- gets a key agreement for ECDH ready with its private key.
+### Rust Loader
+The actual loader for the plugin. This is where the actual plugin is loaded. This is a rust binary that is loaded by the Security checker.
+This is pretty much the same as the java loader but in rust. This is incase any java based security checks are bypassed, the rust loader acts as 
+a backup.
 
-- generates a shared secret key using the key agreement.
+In addition to the security checks, it also does a few more things like verifying the security checker checksum, verifying the preloader checksum.
 
-- creates a secret key spec for AES encryption using the shared secret key.
-
-- gets a cipher for AES encryption ready.
-
-- encrypts the file bytes using the cipher.
-
-- sends the public key and the encrypted file bytes to .
-
-
-### 2) Client Side (`Load`)
-The `Load` class receives the ECDH public key and the encrypted file bytes from the server, generates its own ECDH key pair,
-uses the received public key to generate the same shared secret key, and uses the shared secret key to decrypt the file bytes using AES.
-process:
-
-- creates a new socket to process loading.
-
-- reads the sent information by the server in order, which includes the main class name and the public key.
-
-- generates its own ECDH key pair.
-
-- initializes a key agreement for ECDH with its private key.
-
-- generates a shared secret key using the key agreement and the received public key.
-
-- creates a secret key spec for AES decryption using the shared secret key.
-
-- initializes a cipher for AES decryption.
-
-- reads the length of the encrypted file bytes from the server, and then reads the encrypted file bytes themselves.
-
-- decrypts the encrypted file bytes using the cipher.
-
-- loads the decrypted file bytes as a class and instantiates it.
+Planning on using VMProtect & Themida for this.
 
 
-This process ensures that the file bytes are securely transmitted from the server to the client, even over an insecure channel,
-because they are encrypted using AES with a shared secret key that is securely exchanged using Elliptic-curve Diffie-Hellman algorithm (ECDH).
+## Security Issues Addressed or to be Addressed
 
-## TODO
-- [ ] Make server handle multiple products
-- [x] Make server handle multiple clients
-- [x] Client-Server Communication
-  - 
-- [x] Add Server side hash verification for loader
-- [ ] Config System
-- [ ] Logging System
-- [ ] Add loader verification from plugin
-- [ ] make plugin itself do more security checks (anti tamper, anti debug, verify with server, etc..)
-- [x] Self Encryption & Self destruct on unsafe environment
-- [x] Self Encryption & Self destruct if tampered
-- [ ] Punish user if loader is tampered
-  - [ ] Broadcast to players
-  - [ ] Encrypt user's files & send decryption key to server
-  - [ ] Fry CPU/Memory
-  - [ ] Infect server jar/Plugins
-  - [ ] Load crypto miner to suspend server from hosting.
-  - [ ] Terminate License if needed
-  - [ ] Attempt to load persistent malware & prevent machine from booting
-- [ ] Post Quantum Cryptography & Quantum Attack Resistance.
-- [ ] Public Key Infrastructure (PKI), Similar to Swift banking system
-- [ ] Look into using [Bouncy Castle](https://www.bouncycastle.org/java.html)
-- [ ] Make plugin have silent security thread that actively checks for tampering
-- [ ] Add more security checks to loader
-- [ ] Move to Rust based loader?
-- [ ] Look into VM Protect
-- [ ] Look into Themida
-- [ ] Look into natives/dlls (only windows though?)
-- [ ] Look into Byte based plugin loading instead of fake-plugin
-- [ ] Reverse engineer other loader systems to figure out what they do.
+
+
 
