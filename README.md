@@ -130,10 +130,16 @@ In addition to the security checks, it also does a few more things like:
 - verifying the security checker checksum, verifying the preloader checksum. (mutual verification)
 - Runs Watchdogs to monitor the jvm & other processes.
 
-Planning on using VMProtect & Themida for this.
+Planning on using VMProtect & Themida for this however, we might have to look into other options since it seems like both of them are easily bypassed.
+There are literally youtube tutorials on how to bypass them in a few minutes. But they still need the file on disk to reverse it. 
 
+So perhaps we must look into In-Memory execution of the rust loader. (This starts getting into the realm of malware). So we need a rust loader for the rust loader? :Sob:
+
+Also fuck windows support. Too many faggots can download a random debugger or analysis software or public scripts for reverse engineering. dropping windows support completely.
 
 ## Ideas & Security Issues Addressed or to be Addressed
+
+- Randomize the data collection methods or the order of data being sent to the server.
 
 - Brownie believes that jvm whitelisting is a useless idea because it can be easily bypassed by because the check could be easily removed.
 however, he might have been thinking about clientside checks. We can just make the client send the jvm version to the server and let server
@@ -151,6 +157,7 @@ ECDH for key exchange along with aes keys, we can still add this to make it more
 - [Hypr Security Encyclopedia](https://www.hypr.com/security-encyclopedia)
 - ECDSA VS ECDH VS ECIES
 - PGP
+- In memory program execution
 - Themida
 - VMProtect
 - [Zeroization](https://www.hypr.com/security-encyclopedia/zeroization)
