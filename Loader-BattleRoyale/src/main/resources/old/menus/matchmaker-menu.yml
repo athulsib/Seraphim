@@ -1,0 +1,44 @@
+matchmaker-menu:
+  title: 'Matchmaker'
+  row: 3
+  icons:
+    filler:
+      material: BLACK_STAINED_GLASS_PANE
+      display-name: ' '
+      slot: 0-26
+    solo:
+      material: ENDER_EYE
+      display-name: '&#F8FB08&lS&#F7F508&lo&#F6EE08&ll&#F5E808&lo &#F4DB09&lR&#F3D409&lo&#F2CE09&ly&#F1C709&la&#F0C109&ll&#EFBA09&le'
+      slot: 11
+      lore:
+        - '&7Game Mode'
+        - ''
+        - '&#F8FB08Click to queue for solo'
+      actions:
+        list:
+          - 'close'
+          - 'player:civilizationroyale join solo'
+    duo:
+      material: LODESTONE
+      display-name: '&#0836FB&lD&#083AFA&lu&#083EF8&lo &#0846F6&lR&#094AF4&lo&#094EF3&ly&#0952F2&la&#0956F0&ll&#095AEF&le'
+      slot: 13
+      lore:
+        - '&7Game Mode'
+        - ''
+        - '&#F8FB08Click to queue for duo'
+      actions:
+        list:
+          - 'close'
+          - 'player:civilizationroyale join duo'
+    squad:
+      material: CAULDRON
+      display-name: '&#08FB71&lS&#08FA77&lq&#08F97C&lu&#08F882&la&#08F787&ld &#09F492&lR&#09F398&lo&#09F29D&ly&#09F1A3&la&#09F0A8&ll&#09EFAE&le'
+      slot: 15
+      lore:
+        - '&7Game Mode'
+        - ''
+        - '&#F8FB08Click to queue for squad'
+      actions:
+        list:
+          - 'close'
+          - 'player:civilizationroyale join squad'

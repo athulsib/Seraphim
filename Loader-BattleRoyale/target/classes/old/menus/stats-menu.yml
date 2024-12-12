@@ -1,0 +1,53 @@
+stats-menu:
+  title: 'Profile Stats'
+  row: 3
+  icons:
+    filler:
+      material: BLACK_STAINED_GLASS_PANE
+      display-name: ' '
+      slot: 0-26
+    victories:
+      material: SUNFLOWER
+      display-name: '&#0867FB&lV&#0878F8&li&#0889F6&lc&#089AF3&lt&#09ABF1&lo&#09BCEE&lr&#09CDEB&li&#09DEE9&le&#09EFE6&ls'
+      slot: 11
+      lore:
+        - '&7Stats Component'
+        - ''
+        - '&#0867FBYour Game Winnings: &f%cr_wins%'
+        - ''
+    losses:
+      material: END_CRYSTAL
+      display-name: '&#FB0843&lL&#F9084C&lo&#F60855&ls&#F4095E&ls&#F10967&le&#EF0970&ls'
+      slot: 12
+      lore:
+        - '&7Stats Component'
+        - ''
+        - '&#FB0843Your Game Losings: &f%cr_losses%'
+        - ''
+    level:
+      material: ENDER_PEARL
+      display-name: '&#08FB54&lL&#0BF841&le&#0FF52F&lv&#12F21C&le&#15EF09&ll'
+      slot: 13
+      lore:
+        - '&7Stats Component'
+        - ''
+        - '&#08FB54Your Level: &f%cr_level%'
+        - ''
+    game-played:
+      material: BELL
+      display-name: '&#5A08FB&lG&#5F08FA&la&#6508F9&lm&#6A08F7&le &#7509F5&lP&#7A09F4&ll&#7F09F3&la&#8409F1&ly&#8A09F0&le&#8F09EF&ld'
+      slot: 14
+      lore:
+        - '&7Stats Component'
+        - ''
+        - '&#5A08FBYour Game Played: &f%cr_game_played%'
+        - ''
+    kills:
+      material: CAMPFIRE
+      display-name: '&#F8FB08&lG&#F7F408&la&#F6ED08&lm&#F5E508&le &#F3D709&lK&#F2D009&li&#F1C809&ll&#F0C109&ll&#EFBA09&ls'
+      slot: 15
+      lore:
+        - '&7Stats Component'
+        - ''
+        - '&#F8FB08Your Kills: &f%cr_kills%'
+        - ''

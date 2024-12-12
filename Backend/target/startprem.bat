@@ -1,1 +1,0 @@
-java -jar Backend-1.0-SNAPSHOT-jar-with-dependencies.jar --main-class=me.athishh.lotus.Lotus --port=6900 --file=C:\Users\Athishh\Documents\Github\Lotus\Premium\target\Premium-1.0-SNAPSHOT.jar --checksum=4f62922b8103e14263526227709ef0a65c5ac1f9b57b1281360f75ac22d293b2

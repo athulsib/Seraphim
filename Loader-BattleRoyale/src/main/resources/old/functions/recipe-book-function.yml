@@ -1,0 +1,9 @@
+unique-id: recipe-book
+
+right-click:
+  actions:
+    - "menu: recipe-book"
+
+left-click:
+  actions:
+    - "menu: recipe-book"

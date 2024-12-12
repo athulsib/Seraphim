@@ -1,7 +1,7 @@
 package me.athishh.lotus.api.scoreboard;
 
 
-import me.athishh.seraphim.Loader;
+import me.athishh.seraphim.Seraphim;
 import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.Objective;
@@ -21,7 +21,7 @@ public class AssembleRunnable implements Runnable {
      */
     AssembleRunnable(Assemble assemble) {
         this.assemble = assemble;
-        Loader.getScheduler().runTaskTimerAsynchronously(this, 20L, 2L);
+        Seraphim.getScheduler().runTaskTimerAsynchronously(this, 20L, 2L);
     }
 
     @Override

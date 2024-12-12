@@ -1,4 +1,4 @@
-main: me.athishh.seraphim.Loader
+main: me.athishh.seraphim.Seraphim
 name: Lotus
 version: ${project.version}
 api-version: 1.20

@@ -1,0 +1,84 @@
+# Fixed Scoreboards Configuration
+# Defines scoreboards displayed in different game states, including lobby and waiting lobby.
+
+fixed-scoreboards:
+  # Lobby Scoreboard: Displayed when players are in the main lobby area.
+  lobby:
+    enabled: true                                           # Flag to enable/disable this scoreboard
+    title: '&#FB7E08&lᴄ&#F9810E&lɪ&#F78414&lᴠ&#F5881A&lɪ&#F38B20&lʟ&#F18E26&lɪ&#EF912C&lᴢ&#ED9532&lᴀ&#EB9838&lᴛ&#E99B3F&lɪ&#E69E45&lᴏ&#E4A14B&lɴ &#E0A857&lʀ&#DEAB5D&lᴏ&#DCAE63&lʏ&#DAB269&lᴀ&#D8B56F&lʟ&#D6B875&lᴇ'                # Title of the scoreboard with color formatting
+    lines: # Lines to display on the scoreboard
+      - ''                                                 # Empty line for spacing
+      - '&fPlayer: &a%cr_player%'                # Displays the player's name
+      - '&fLevel: &a%cr_level%'               # Displays the player's current level
+      - ''                                                 # Empty line for spacing
+      - '&fWins: &a%cr_wins%'                 # Displays the number of wins
+      - '&fLosses: &a%cr_losses%'             # Displays the number of losses
+      - '&fKills: &a%cr_kills%'               # Displays the number of kills
+      - ''                                                 # Empty line for spacing
+      - '&#FB7E08play.server.net'                    # Server IP or name displayed at the bottom
+
+  # Waiting Lobby Scoreboard: Displayed when players are waiting for the game to start.
+  waiting-lobby:
+    enabled: true                                           # Flag to enable/disable this scoreboard
+    title: '&#FB7E08&lᴄ&#F9810E&lɪ&#F78414&lᴠ&#F5881A&lɪ&#F38B20&lʟ&#F18E26&lɪ&#EF912C&lᴢ&#ED9532&lᴀ&#EB9838&lᴛ&#E99B3F&lɪ&#E69E45&lᴏ&#E4A14B&lɴ &#E0A857&lʀ&#DEAB5D&lᴏ&#DCAE63&lʏ&#DAB269&lᴀ&#D8B56F&lʟ&#D6B875&lᴇ'                # Title of the scoreboard with color formatting
+    lines: # Lines to display on the scoreboard
+      - ''                                                 # Empty line for spacing
+      - '&fPlayers: &a%cr_waiting%&f/&a%cr_total_needed%' # Displays number of waiting players and total needed
+      - '&fStarting In: &a%cr_starting_timing%' # Displays countdown until the match starts
+      - ''                                                 # Empty line for spacing
+      - '&fMode: &a%cr_arena_mode%'            # Mode type of the Arena
+      - '&fArena: &a%cr_arena_id%'            # Displays the ID of the arena being used
+      - ''                                                 # Empty line for spacing
+      - '&#FB7E08play.server.net'                    # Server IP or name displayed at the bottom
+
+# Playing Scoreboards Configuration
+# Defines scoreboards displayed during active gameplay in different game modes.
+
+playing-scoreboards:
+  solo: # Scoreboard for Solo mode
+    enabled: true                                           # Flag to enable/disable this scoreboard
+    title: '&e&lSOLO ROYALE'                               # Title of the scoreboard with color formatting
+    game-mode-id: solo                                     # Identifier for the game mode
+    lines: # Lines to display on the scoreboard
+      - ''                                                 # Empty line for spacing
+      - '&fPhase: &a%cr_phase_current%'      # Current phase of the game
+      - '&fNext Phase: &a%phase_next%'       # Displays the upcoming game phase
+      - ''                                                 # Empty line for spacing
+      - '&fTeam: &a%cr_team%'                 # Displays the team name (if applicable)
+      - '&fPlayers: &a%cr_players_alive%'     # Displays number of players still alive
+      - ''                                                 # Empty line for spacing
+      - '&fBorder: &a%cr_phase_border_size%'  # Displays the current border size
+      - ''                                                 # Empty line for spacing
+      - '&#FB7E08play.server.net'                    # Server IP or name displayed at the bottom
+
+  duo: # Scoreboard for Duo mode
+    enabled: true                                           # Flag to enable/disable this scoreboard
+    title: '&e&lDUO ROYALE'                                # Title of the scoreboard with color formatting
+    game-mode-id: duo                                      # Identifier for the game mode
+    lines: # Lines to display on the scoreboard
+      - ''                                                 # Empty line for spacing
+      - '&fPhase: &a%cr_phase_current%'      # Current phase of the game
+      - '&fNext Phase: &a%phase_next%'       # Displays the upcoming game phase
+      - ''                                                 # Empty line for spacing
+      - '&fTeam: &a%cr_team%'                 # Displays the team name (if applicable)
+      - '&fPlayers: &a%cr_players_alive%'     # Displays number of players still alive
+      - ''                                                 # Empty line for spacing
+      - '&fBorder: &a%cr_phase_border_size%'  # Displays the current border size
+      - ''                                                 # Empty line for spacing
+      - '&#FB7E08play.server.net'                    # Server IP or name displayed at the bottom
+
+  squad: # Scoreboard for Squad mode
+    enabled: true                                           # Flag to enable/disable this scoreboard
+    title: '&e&lSQUAD ROYALE'                              # Title of the scoreboard with color formatting
+    game-mode-id: squad                                    # Identifier for the game mode
+    lines: # Lines to display on the scoreboard
+      - ''                                                 # Empty line for spacing
+      - '&fPhase: &a%cr_phase_current%'      # Current phase of the game
+      - '&fNext Phase: &a%phase_next%'       # Displays the upcoming game phase
+      - ''                                                 # Empty line for spacing
+      - '&fTeam: &a%cr_team%'                 # Displays the team name (if applicable)
+      - '&fPlayers: &a%cr_players_alive%'     # Displays number of players still alive
+      - ''                                                 # Empty line for spacing
+      - '&fBorder: &a%cr_phase_border_size%'  # Displays the current border size
+      - ''                                                 # Empty line for spacing
+      - '&#FB7E08play.server.net'                    # Server IP or name displayed at the bottom

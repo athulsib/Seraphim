@@ -1,0 +1,43 @@
+# Teams Configuration
+# Defines each team available in the game, including unique identifiers and display settings.
+
+teams:
+  # Red Team: Uses a bright red color to distinguish team members.
+  red:
+    name: "red"                     # Internal team identifier used for referencing within the plugin
+    displayName: "&#FF0000Red Team"  # Display name shown to players, including hex color code for visual customization
+
+  # Blue Team: Uses a deep blue color to distinguish team members.
+  blue:
+    name: "blue"                    # Internal team identifier used for referencing within the plugin
+    displayName: "&#0000FFBlue Team" # Display name shown to players, including hex color code for visual customization
+
+  # Green Team: Uses a bright green color to distinguish team members.
+  green:
+    name: "green"                   # Internal team identifier used for referencing within the plugin
+    displayName: "&#00FF00Green Team" # Display name shown to players, including hex color code for visual customization
+
+  # Yellow Team: Uses a bright yellow color to distinguish team members.
+  yellow:
+    name: "yellow"                  # Internal team identifier used for referencing within the plugin
+    displayName: "&#FFFF00Yellow Team" # Display name shown to players, including hex color code for visual customization
+
+  # Purple Team: Uses a classic purple color to distinguish team members.
+  purple:
+    name: "purple"                  # Internal team identifier used for referencing within the plugin
+    displayName: "&#800080Purple Team" # Display name shown to players, including hex color code for visual customization
+
+  # Orange Team: Uses a vibrant orange color to distinguish team members.
+  orange:
+    name: "orange"                  # Internal team identifier used for referencing within the plugin
+    displayName: "&#FFA500Orange Team" # Display name shown to players, including hex color code for visual customization
+
+  # Cyan Team: Uses a bright cyan color to distinguish team members.
+  cyan:
+    name: "cyan"                    # Internal team identifier used for referencing within the plugin
+    displayName: "&#00FFFFCyan Team" # Display name shown to players, including hex color code for visual customization
+
+  # Magenta Team: Uses a bright magenta color to distinguish team members.
+  magenta:
+    name: "magenta"                 # Internal team identifier used for referencing within the plugin
+    displayName: "&#FF00FFMagenta Team" # Display name shown to players, including hex color code for visual customization

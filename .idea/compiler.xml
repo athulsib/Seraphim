@@ -11,6 +11,7 @@
         <module name="Loader-CrystalVizier" />
         <module name="Lotus" />
         <module name="EncryptionModel" />
+        <module name="Loader-BattleRoyale" />
       </profile>
     </annotationProcessing>
   </component>

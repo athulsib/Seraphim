@@ -1,0 +1,80 @@
+# Unique Identifier for the Item
+# This unique identifier is used internally by the plugin to distinguish and manage this specific custom item configuration.
+# It allows the plugin to reference and get data associated with this custom item when required.
+unique-id: example-item
+
+item-settings:
+  # Material Configuration
+  # Defines the base material or custom item type for this item.
+  material:
+    type: DIAMOND_SWORD
+    # Additional Material Options:
+    #
+    # Use 'itemsadder-<item-id>' for an ItemsAdder custom item.
+    # Example: itemsadder-mythic_sword
+    #
+    # Use 'basehead-<base64>' for a custom player head (Base64 encoded value from the head's give command).
+    # Example: basehead-abc123...
+    #
+    # Use 'hdb-<ID>' for a Head Database head.
+    # Example: hdb-12345
+    #
+    # Use 'oraxen-<item-id>' for an Oraxen custom item.
+    # Example: oraxen-custom_axe
+
+  # Display Settings
+  display:
+    # Custom Item Name
+    # The name displayed for this item in the player's inventory.
+    # Use '&' for color codes (e.g., '&6' for gold color).
+    name: '&6Epic Sword of Power'
+
+    # Custom Model Data
+    # The custom model data value used for resource pack integration.
+    # Allows for custom textures or models associated with this item.
+    custom-model-data: 12345
+
+    # Item Lore
+    # The description that appears below the item's name in the inventory.
+    # Each entry in the list represents a new line in the lore.
+    lore:
+      - '&7This sword is imbued with'
+      - '&7mystical powers beyond comprehension.'
+
+  # Attribute Modifications
+  # Defines custom attribute changes for this item.
+  # Each attribute modification consists of:
+  #   name: The attribute to modify (e.g., GENERIC_ATTACK_DAMAGE, GENERIC_MOVEMENT_SPEED)
+  #   amount: The value to apply to the attribute
+  #   operation: How to apply the modification. Can be:
+  #     - ADD_NUMBER: Adds a flat value to the base attribute
+  #     - ADD_SCALAR: Adds a percentage of the base value (0.1 = 10% increase)
+  #     - MULTIPLY_SCALAR_1: Multiplies the total attribute by (1 + x), where x is the amount
+  attributes:
+    - name: GENERIC_ATTACK_DAMAGE
+      amount: 10
+      operation: ADD_NUMBER
+    - name: GENERIC_MOVEMENT_SPEED
+      amount: 0.1
+      operation: ADD_SCALAR
+
+  # Item Flags Settings
+  item-flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_UNBREAKABLE
+
+  # Enchantment Settings
+  # Adds enchantments to the item. Format: '<enchantment>: <level>'.
+  # Supports standard Minecraft enchantments such as DAMAGE_ALL, UNBREAKING, FIRE_ASPECT, etc.
+  enchantments:
+    - 'DAMAGE_ALL: 5'   # Sharpness V
+    - 'UNBREAKING: 3'   # Unbreaking III
+    - 'FIRE_ASPECT: 2'  # Fire Aspect II
+
+  # Functionality
+  # Associates this item with a specific function that defines custom behavior during events.
+  # The function ID corresponds to a predefined function script within the plugin.
+  function:
+    id: example-function
+    # Example: If 'example-function' is associated with a special effect when the item is used,
+    # that behavior will be triggered during the specified events.

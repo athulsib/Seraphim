@@ -1,0 +1,9 @@
+unique-id: lobby-leave
+
+right-click:
+  actions:
+    - "execute-command:@player: /civilizationroyale leave"
+
+left-click:
+  actions:
+    - "execute-command:@player: /civilizationroyale leave"

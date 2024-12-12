@@ -1,0 +1,77 @@
+name: "CivilizationRoyale"
+version: 'Build 1a'
+main: me.athishh.seraphim.Loader
+description: "Civilization Royale is a thrilling modern Battle Royale for Minecraft, blending intense survival combat with the strategic depth of civilization building. Gather resources, build your base, and outlast your opponents in a dynamically changing world."
+website: https://github.com/itsharshxd
+api-version: '1.13'
+authors: [ ItsHarshXD, Athishh ]
+
+softdepend:
+  - Chunky
+  - Multiverse-Core
+  - MatrixGliders
+  - ItemsAdder
+  - HeadDatabase
+  - PlaceholderAPI
+  - voicechat
+  - Oraxen
+
+permissions:
+  civilizationroyale.command.*:
+    description: "Grants access to all Civilization Royale admin and player commands."
+    default: op
+  civilizationroyale.command.manage.setlobby:
+    description: "Allows the player to set the game lobby location."
+    default: op
+  civilizationroyale.command.manage.setwaitinglobby:
+    description: "Allows the player to set the waiting lobby location."
+    default: op
+  civilizationroyale.command.manage.givecustomitem:
+    description: "Allows the player get any custom items."
+    default: op
+  civilizationroyale.command.manage.spectate:
+    description: "Allows the player get any player's game."
+    default: op
+  civilizationroyale.command.stats.other:
+    description: "Allows players to view other players statistics."
+    default: op
+  civilizationroyale.command:
+    description: "Grants access main civilization royale command."
+    default: true
+  civilizationroyale.command.join:
+    description: "Allows players to join a game."
+    default: true
+  civilizationroyale.command.leave:
+    description: "Allows players to leave a game."
+    default: true
+  civilizationroyale.command.stats:
+    description: "Allows players to view their game statistics."
+    default: true
+  civilizationroyale.command.party.*:
+    description: "Grants access to all party-related commands."
+    default: op
+    children:
+      civilizationroyale.command.party:
+        description: "Allows the player to use base party command."
+        default: true
+      civilizationroyale.command.party.create:
+        description: "Allows the player to create a party."
+        default: true
+      civilizationroyale.command.party.invite:
+        description: "Allows the player to invite others to their party."
+        default: true
+      civilizationroyale.command.party.accept:
+        description: "Allows the player to accept a party invitation."
+        default: true
+      civilizationroyale.command.party.leave:
+        description: "Allows the player to leave a party."
+        default: true
+      civilizationroyale.command.party.kick:
+        description: "Allows the player to kick a member from their party."
+        default: true
+      civilizationroyale.command.party.disband:
+        description: "Allows the player to disband their party."
+        default: true
+      civilizationroyale.command.party.transfer:
+        description: "Allows the player to transfer party leadership."
+        default: true

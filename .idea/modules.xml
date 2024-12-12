@@ -2,6 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
+      <module fileurl="file://$PROJECT_DIR$/Loader-BattleRoyale/Loader-BattleRoyale.iml" filepath="$PROJECT_DIR$/Loader-BattleRoyale/Loader-BattleRoyale.iml" />
       <module fileurl="file://$PROJECT_DIR$/Loader-CrystalVizier/Loader-CrystalVizier.iml" filepath="$PROJECT_DIR$/Loader-CrystalVizier/Loader-CrystalVizier.iml" />
       <module fileurl="file://$PROJECT_DIR$/Loader-Lotus/Lotus.iml" filepath="$PROJECT_DIR$/Loader-Lotus/Lotus.iml" />
       <module fileurl="file://$PROJECT_DIR$/Seraphim.iml" filepath="$PROJECT_DIR$/Seraphim.iml" />

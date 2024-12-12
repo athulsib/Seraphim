@@ -1,0 +1,31 @@
+border-configuration:
+  final-size: 100 # Target size for the world border after shrinking. When reached, initiates death match if no winner is determined.
+  shrink-time: 1800 # Duration in seconds for the border to shrink from its initial size to final-size.
+
+  death-match:
+    template-name: "deathmatch" # Designated template name for the death match phase
+    initial-size: 100 # Starting border diameter when players are teleported to the death match arena
+    final-size: 0 # Final border diameter after the death match shrinking phase
+    shrink-time: 600 # Duration in seconds for the death match border to shrink to its final size
+    spread-time: 5 # Grace period in seconds before the death match border begins shrinking
+    border-damage: 3 # Amount of hearts loss per second if player goes out of safe zone.
+
+    actions: # Actions executed at the start of death match phase
+      - "title: &#FB0826&lᴅ&#FA0826&lᴇ&#FA0826&lᴀ&#F90826&lᴛ&#F80826&lʜ&#F70826&lᴍ&#F70826&lᴀ&#F60826&lᴛ&#F50926&lᴄ&#F40925&lʜ &#F30925&lʙ&#F20925&lᴇ&#F10925&lɢ&#F10925&lɪ&#F00925&lɴ&#EF0925&lꜱ & subtitle: &7Prepare for the final fight!"
+      # Supports all phase actions except 'start-border-shrink'
+
+phases:
+  - name: "Grace Period"
+    duration: 600 # Duration in seconds
+    actions:
+      - "disable-pvp"
+      - "title: &#FBCD08&lʙ&#FAC908&lᴀ&#F9C508&lᴛ&#F8C108&lᴛ&#F7BD08&lʟ&#F6B908&lᴇ &#F4B209&lʙ&#F3AE09&lᴇ&#F2AA09&lɢ&#F1A609&lɪ&#F0A209&lɴ&#EF9E09&lꜱ"
+      - "play-sound: ENTITY_ENDER_DRAGON_GROWL 2 2"
+
+  - name: "Combat Phase"
+    duration: 1200 # Duration in seconds
+    actions:
+      - "enable-pvp"
+      - "start-border-shrink"
+      - "title: &#FB0826&lᴘ&#FA0826&lᴠ&#F90826&lᴘ &#F60826&lᴇ&#F50926&lɴ&#F40925&lᴀ&#F30925&lʙ&#F10925&lʟ&#F00925&lᴇ&#EF0925&lᴅ & subtitle: &7ꜰɪɢʜᴛ ᴛᴏ ᴛʜᴇ ᴅᴇᴀᴛʜ!" # Title with subtitle
+      - "play-sound: ENTITY_ENDER_DRAGON_GROWL 2 2" # Sound effect: type volume pitch

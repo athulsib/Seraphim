@@ -43,8 +43,8 @@ me\athishh\lotus\core\util\CC.class
 me\athishh\lotus\api\gui\toolbar\SGToolbarButtonType.class
 me\athishh\lotus\api\scoreboard\events\AssembleBoardCreateEvent.class
 me\athishh\lotus\api\command\paramter\Param.class
-me\athishh\seraphim\Loader.class
 me\athishh\lotus\api\command\node\CommandNode.class
+me\athishh\seraphim\Seraphim.class
 me\athishh\lotus\api\command\help\Help.class
 me\athishh\lotus\api\command\paramter\impl\GamemodeProcessor.class
 me\athishh\lotus\api\gui\item\ItemDataColor.class

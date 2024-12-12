@@ -1,0 +1,9 @@
+unique-id: matchmaker
+
+right-click:
+  actions:
+    - "menu: matchmaker-menu"
+
+left-click:
+  actions:
+    - "menu: matchmaker-menu"

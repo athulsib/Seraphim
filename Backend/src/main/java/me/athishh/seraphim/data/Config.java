@@ -55,6 +55,9 @@ public class Config {
 
     public void addToPreviousChecksums(String checksum) throws IOException {
         List<String> previousChecksums = getPreviousChecksums();
+        if (previousChecksums.contains(checksum)) {
+            return;
+        }
         previousChecksums.add(checksum);
         save();
     }

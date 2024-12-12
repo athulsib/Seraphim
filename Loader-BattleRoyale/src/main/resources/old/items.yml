@@ -1,0 +1,244 @@
+items:
+  # Unique Identifier for the Item
+  # This unique identifier is used internally by the plugin to distinguish and manage this specific custom item configuration.
+  # It allows the plugin to reference and get data associated with this custom item when required.
+  leave-game:
+    material:
+      type: BARRIER
+      # Additional Material Options:
+      #
+      # Use 'itemsadder-<item-id>' for an ItemsAdder custom item.
+      # Example: itemsadder-mythic_sword
+      #
+      # Use 'basehead-<base64>' for a custom player head (Base64 encoded value from the head's give command).
+      # Example: basehead-abc123...
+      #
+      # Use 'hdb-<ID>' for a Head Database head.
+      # Example: hdb-12345
+      #
+      # Use 'oraxen-<item-id>' for an Oraxen custom item.
+      # Example: oraxen-custom_axe
+
+      # Slot in which the item will be given to player.
+      slot: 8
+
+      # Amount of the item
+      amount: 1
+
+      # Whether cancel items being dropped by a player.
+      cancel-drop: true
+
+      # Whether cancel items being moved in an inventory by a player.
+      cancel-move: true
+
+      # Whether cancel all interactions with the item.
+      cancel-interact: true
+
+      # Whether cancel block placements of the item.
+      cancel-place: true
+
+    # Display Settings
+    display:
+      # Show Type Property
+      # This property will allow the plugin to interpret where this item would appear in the player's inventory.
+
+      # Available Show Types:
+      #
+      # 1. WAITING: The item will appear in the inventory of all players who are in waiting lobby.
+      # 2. STARTED: The item will appear in the inventory of all players who joined the actual game.
+      show-type: WAITING
+
+      # Custom Item Name
+      # The name displayed for this item in the player's inventory.
+      # Use '&' for color codes (e.g., '&6' for gold color).
+      name: '&#FF0000&lLEAVE WAITING LOBBY &7( Click )'
+
+      # Custom Model Data
+      # The custom model data value used for resource pack integration.
+      # Allows for custom textures or models associated with this item.
+      custom-model-data: 12345
+
+      # Item Lore
+      # The description that appears below the item's name in the inventory.
+      # Each entry in the list represents a new line in the lore.
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this to get back to lobby.'
+
+    # Attribute Modifications
+    # Defines custom attribute changes for this item.
+    # Each attribute modification consists of:
+    #   name: The attribute to modify (e.g., GENERIC_ATTACK_DAMAGE, GENERIC_MOVEMENT_SPEED)
+    #   amount: The value to apply to the attribute
+    #   operation: How to apply the modification. Can be:
+    #     - ADD_NUMBER: Adds a flat value to the base attribute
+    #     - ADD_SCALAR: Adds a percentage of the base value (0.1 = 10% increase)
+    #     - MULTIPLY_SCALAR_1: Multiplies the total attribute by (1 + x), where x is the amount
+    attributes:
+      - name: GENERIC_ATTACK_DAMAGE
+        amount: 10
+        operation: ADD_NUMBER
+      - name: GENERIC_MOVEMENT_SPEED
+        amount: 0.1
+        operation: ADD_SCALAR
+
+    # Item Flags Settings
+    item-flags:
+      - HIDE_ATTRIBUTES
+      - HIDE_UNBREAKABLE
+
+    # Enchantment Settings
+    # Adds enchantments to the item. Format: '<enchantment>: <level>'.
+    # Supports standard Minecraft enchantments such as DAMAGE_ALL, UNBREAKING, FIRE_ASPECT, etc.
+    enchantments:
+      - 'UNBREAKING: 3'   # Unbreaking III
+
+    # Functionality
+    # Associates this item with a specific function that defines custom behavior during events.
+    # The function ID corresponds to a predefined function script within the plugin.
+    function:
+      id: lobby-leave
+      # Example: If 'example-function' is associated with a special effect when the item is used,
+      # that behavior will be triggered during the specified events.
+
+  recipe-book:
+    material:
+      type: BOOK
+      slot: 8
+      amount: 1
+      cancel-drop: false
+      cancel-move: false
+    display:
+      show-type: STARTED
+      name: '&#FFD700&lRECIPE BOOK &7( Click )'
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this to view all custom recipes.'
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - 'UNBREAKING: 3'
+    function:
+      id: recipe-book
+
+  matchmaker:
+    material:
+      type: BEACON
+      slot: 0
+      amount: 1
+      cancel-drop: true
+      cancel-move: true
+      cancel-interact: true
+      cancel-place: true
+    display:
+      show-type: LOBBY
+      name: '&#00FF00&lMATCHMAKER &7( Click )'
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this to find a match.'
+    function:
+      id: matchmaker
+
+  # New Item: Recipe Book for Lobby
+  recipe-book-lobby:
+    material:
+      type: BOOK
+      slot: 4
+      amount: 1
+      cancel-drop: true
+      cancel-move: true
+      cancel-interact: true
+      cancel-place: true
+    display:
+      show-type: LOBBY
+      name: '&#FFD700&lRECIPE BOOK &7( Click )'
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this to view all custom recipes.'
+    item-flags:
+      - HIDE_ENCHANTS
+    enchantments:
+      - 'UNBREAKING: 3'
+    function:
+      id: recipe-book
+
+  # New Item: Stats
+  stats:
+    material:
+      type: NETHER_STAR
+      slot: 8
+      amount: 1
+      cancel-drop: true
+      cancel-move: true
+      cancel-interact: true
+      cancel-place: true
+    display:
+      show-type: LOBBY
+      name: '&#1E90FF&lPROFILE STATS &7( Click )'
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this to open the stats menu.'
+    function:
+      id: stats
+
+  playertp:
+    material:
+      type: ENDER_EYE
+      slot: 0
+      amount: 1
+      cancel-drop: true
+      cancel-move: true
+      cancel-interact: true
+      cancel-place: true
+    display:
+      show-type: SPECTATOR
+      name: '&#CBC3E3&lTELEPORT TO PLAYER &7( Click )'
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this to teleport menu.'
+    function:
+      id: teleport
+
+  matchmaker-spectator:
+    material:
+      type: PAPER
+      slot: 4
+      amount: 1
+      cancel-drop: true
+      cancel-move: true
+      cancel-interact: true
+      cancel-place: true
+    display:
+      show-type: SPECTATOR
+      name: '&#00FF00&lMATCHMAKER &7( Click )'
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this to find a match.'
+    function:
+      id: matchmaker
+
+  leave-game-spectator:
+    material:
+      type: RED_BED
+      slot: 8
+      amount: 1
+      cancel-drop: true
+      cancel-move: true
+      cancel-interact: true
+      cancel-place: true
+    display:
+      show-type: SPECTATOR
+      name: '&#FF0000&lLEAVE GAME &7( Click )'
+      lore:
+        - '&8Civilization Royale'
+        - '&r'
+        - '&7Use this leave the game.'
+    function:
+      id: lobby-leave

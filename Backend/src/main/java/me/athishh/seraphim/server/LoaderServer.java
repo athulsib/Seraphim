@@ -99,12 +99,12 @@ public final class LoaderServer {
                 * */
                 //destroyLoader(socket.getInetAddress().getHostAddress() + ":" + socket.getPort());
             } else {
-                log("The file has been tampered with!", socket);
+                log("The Clientside Loader has been tampered with, Aborting connection.", socket);
                 tampered = true;
                 // TODO: send dummy jar instead of normal
                 // TODO: Unleash all of Hell's fury upon the client
-                //socket.close();
-                //return;
+                socket.close();
+                return;
             }
         }
 
@@ -118,13 +118,14 @@ public final class LoaderServer {
         }
 
         byte[] bytes = FileUtils.toByteArray(new File(fileName));
-        log("Read file bytes", socket);
+        log("Preparing to handle client...", socket);
 
         KeyPairGenerator kpg = KeyPairGenerator.getInstance("EC");
         ECGenParameterSpec ecSpec = new ECGenParameterSpec("secp256r1");
         kpg.initialize(ecSpec);
         KeyPair keyPair = kpg.generateKeyPair();
-        log("Generated key pair", socket);
+       // log("Generated key pair", socket);
+        log("Auth [1/5]", socket);
 
         PublicKey publicKey = keyPair.getPublic();
 
@@ -132,28 +133,32 @@ public final class LoaderServer {
         keyAgreement.init(keyPair.getPrivate());
 
         out.writeObject(publicKey);
-        log("Sent public key", socket);
+        //log("Sent public key", socket);
+        log("Auth [2/5]", socket);
 
         PublicKey loaderPublicKey = (PublicKey) in.readObject();
-        log("Received client's public key", socket);
+        //log("Received client's public key", socket);
+        log("Auth [3/5]", socket);
 
         keyAgreement.doPhase(loaderPublicKey, true);
 
         byte[] sharedSecretKey = keyAgreement.generateSecret();
-        log("Generated shared secret key", socket);
+        //log("Generated shared secret key", socket);
+        log("Auth [4/5]", socket);
 
         SecretKeySpec aesKey = new SecretKeySpec(sharedSecretKey, 0, 16, "AES");
         Cipher cipher = Cipher.getInstance("AES");
         cipher.init(Cipher.ENCRYPT_MODE, aesKey);
 
         byte[] encryptedBytes = cipher.doFinal(bytes);
-        log("Encrypted file bytes", socket);
+        //log("Encrypted file bytes", socket);
+        log("Auth [5/5]", socket);
 
         out.writeUTF(mainClassName);
         out.writeInt(encryptedBytes.length);
         out.write(encryptedBytes);
         out.flush();
-        log("Sent main class name and encrypted file bytes", socket);
+        log("Product sent to Client. Success.", socket);
 
         // add client ip and port and output stream to the map
         String clientKey = socket.getInetAddress().getHostAddress() + ":" + socket.getPort();

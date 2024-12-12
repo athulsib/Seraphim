@@ -1,0 +1,51 @@
+# Game Settings Configuration
+game-settings:
+  # Define available game modes
+  modes:
+    # Solo Mode: Every player fights alone
+    solo:
+      max-players: 100          # Maximum number of players allowed in Solo mode
+      min-players: 50           # Minimum number of players required to start a Solo match
+      team-members: 1           # Number of players per team in Solo mode (1 = no teams)
+      seconds-start: 100         # Countdown in seconds before the match starts once the minimum player count is met
+
+    # Duo Mode: Players fight in pairs
+    duo:
+      max-players: 100          # Maximum number of players allowed in Duo mode
+      min-players: 50           # Minimum number of players required to start a Duo match
+      team-members: 2           # Number of players per team in Duo mode (2 players per team)
+      seconds-start: 100         # Countdown in seconds before the match starts once the minimum player count is met
+
+    # Squad Mode: Players fight in groups of four
+    squad:
+      max-players: 100          # Maximum number of players allowed in Squad mode
+      min-players: 50           # Minimum number of players required to start a Squad match
+      team-members: 4           # Number of players per team in Squad mode (4 players per team)
+      seconds-start: 100         # Countdown in seconds before the match starts once the minimum player count is met
+
+# Locations Configuration
+locations:
+  # Main Lobby Location: Players are teleported here when they first join the server
+  lobby:
+    ==: org.bukkit.Location     # Specifies the type of location object (required for Bukkit location loading)
+    x: 0                        # X-coordinate of the lobby location
+    y: 70                       # Y-coordinate (height) of the lobby location
+    z: 0                        # Z-coordinate of the lobby location
+    yaw: -100                   # Horizontal rotation (facing direction) of the lobby location
+    pitch: 100                  # Vertical rotation (up/down angle) of the lobby location
+    world: world                # Name of the world for the lobby location
+
+  # Waiting Lobby Location: Temporary holding area for players before the match begins
+  waiting-lobby:
+    ==: org.bukkit.Location     # Specifies the type of location object (required for Bukkit location loading)
+    x: 0                        # X-coordinate of the waiting lobby location
+    y: 70                       # Y-coordinate (height) of the waiting lobby location
+    z: 0                        # Z-coordinate of the waiting lobby location
+    yaw: -100                   # Horizontal rotation (facing direction) of the waiting lobby location
+    pitch: 100                  # Vertical rotation (up/down angle) of the waiting lobby location
+    world: world                # Name of the world for the waiting lobby location
+
+# Arena Management Configuration
+arena-management:
+  send-lobby-after-match: 5     # Time in seconds to wait before sending players back to the main lobby after a match
+  spectator-prefix: "&7[Spectator]" # Prefix for players who are spectating a game.

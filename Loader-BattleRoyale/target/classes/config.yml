@@ -1,0 +1,87 @@
+settings:
+  # Check for plugin updates upon startup.
+  check-for-updates: true
+
+  # License Key for the Plugin
+  # If you don't have a license key, please create a support ticket on our Discord server.
+  # Join us here: https://dsc.gg/matrixcreations
+  license-key: "PUT_YOUR_KEY_HERE"
+
+  # Specify the language file for messages. Ensure that the file exists in the plugin's directory.
+  lang: en
+
+storage:
+  # Define the database settings for managing and retrieving arena worlds.
+  arenas-world:
+    # Specify the type of storage to use: "local".
+    # Currently only one storage type is supported.
+    type: local # Options: local
+
+    # Settings for local mode. This section is used only when the storage type is set to "local".
+    local-mode:
+
+      # Configuration for template properties.
+      template-settings:
+        # Size of the world border for each generated world.
+        # This value defines how far players can travel in each direction before reaching the world border.
+        world-border-size: 1500
+
+        # Amount of heart loss per second if player goes outside the safe zone.
+        world-border-damage: 5
+
+        # Prefix used for naming the generated template worlds.
+        # Each world will have this prefix followed by a unique identifier (e.g., "game-<UUID>").
+        prefix: "game-"
+
+hooks:
+  # Integration with MatrixGliders for glider support.
+  # Note: Currently, only one MatrixGliders plugin is supported.
+  # Gliders hook are necessary.
+  MatrixGliders:
+    enabled: true
+    # Specify the default glider ID to assign to all players.
+    # Ensure that the specified glider ID is valid and exists in the system.
+    default-glider: common-glider
+
+  # Integration with Head Database for custom heads support.
+  # If you need different head platform support then contact us.
+  HeadDatabase: true
+
+  # Integration with ItemsAdder for custom essentials support.
+  ItemsAdder: true
+
+  # Integration with Oraxen for custom essentials support.
+  Oraxen: true
+
+extensions:
+  inbuilt-extensions:
+    SpectatorTeleportMenu:
+      enabled: true
+      messages:
+        no-longer-present: "&#FF0000The player is no longer present in the game!"
+        no-longer-online: "&#FF0000The player is no longer online!"
+      menu:
+        title: "Teleport to Player"
+      items:
+        previous-page:
+          display-name: "&aPrevious Page"
+          item: ARROW
+          slot: 48
+          custom-model-data: 12345
+          lore:
+            enabled: true
+            lines:
+              - "&8Civilization Royale"
+              - ""
+              - "&7Click to view previous page."
+        next-page:
+          display-name: "&aNext Page"
+          item: ARROW
+          slot: 50
+          custom-model-data: 12345
+          lore:
+            enabled: true
+            lines:
+              - "&8Civilization Royale"
+              - ""
+              - "&7Click to view next page."

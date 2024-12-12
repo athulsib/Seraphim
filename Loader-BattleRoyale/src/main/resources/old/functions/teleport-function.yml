@@ -1,0 +1,9 @@
+unique-id: teleport
+
+right-click:
+  actions:
+    - "execute-command:@player: /civilizationroyale teleport"
+
+left-click:
+  actions:
+    - "execute-command:@player: /civilizationroyale teleport"

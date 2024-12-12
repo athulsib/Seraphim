@@ -19,7 +19,7 @@ public final class ClassLoader extends SecureClassLoader {
     private final Set<String> names;
 
     public ClassLoader(byte[] jarBytes) throws IOException {
-        super(Loader.class.getClassLoader());
+        super(Seraphim.class.getClassLoader());
         this.jarBytes = jarBytes;
         this.names = loadNames(jarBytes);
     }

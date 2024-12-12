@@ -13,6 +13,7 @@
         <module>Backend</module>
         <module>Loader-Lotus</module>
         <module>Loader-CrystalVizier</module>
+        <module>Loader-BattleRoyale</module>
     </modules>
 
     <properties>

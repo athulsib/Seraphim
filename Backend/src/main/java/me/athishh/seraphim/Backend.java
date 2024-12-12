@@ -104,25 +104,29 @@ public class Backend {
                         getLogger().info("Checksum hotswapped to: " + newChecksum);
                     }
                     else if (line.startsWith("help") || line.startsWith("?") || line.startsWith("commands")) {
+                        String reset = "\u001B[0m";
+                        String white = "\u001B[37m";
+                        String gold = "\u001B[33m";
+
                         System.out.println(" ");
-                        System.out.println("Server commands: ");
+                        System.out.println(gold + "Server commands: " + reset);
                         System.out.println(" ");
-                        System.out.println("help/?/commands - show this help");
-                        System.out.println("system <command> - execute a system command");
-                        System.out.println("shutdown - shutdown the server");
-                        System.out.println("setchecksum <checksum> - set the checksum of the loader");
+                        System.out.println(white + "help/?/commands" + reset + " - show this help");
+                        System.out.println(white + "system " + white + "<" + gold + "command" + white + ">" + reset + " - execute a system command");
+                        System.out.println(white + "shutdown" + reset + " - shutdown the server");
+                        System.out.println(white + "setchecksum " + white + "<" + gold + "checksum" + white + ">" + reset + " - hotswap the checksum of the loader");
                         System.out.println(" ");
-                        System.out.println("Client commands: ");
+                        System.out.println(gold + "Client commands: " + reset);
                         System.out.println(" ");
-                        System.out.println("selfdestruct <ip:port>  - selfdestruct the loader");
-                        System.out.println("command <ip:port> <command> - send a bukkit command to the client");
-                        System.out.println("message <ip:port> <message> - send a message to the client");
-                        System.out.println("execute <ip:port> <command> - execute a java command on the client");
-                        System.out.println("download <ip:port> <url> [filename] - download a file on the client");
-                        System.out.println("forceupdate <ip:port> <url> - force-update the loader on the client (not implemented yet)");
-                        System.out.println("getchecksum <ip:port> - get the checksum of the loader on the client (not implemented yet)");
-                        System.out.println("getlicense <ip:port> - get the license of the loader on the client (not implemented yet)");
-                        System.out.println("getinfo <ip:port> - get the system info of the client (not implemented yet)");
+                        System.out.println(white + "selfdestruct " + white + "<" + gold + "ip:port" + white + ">" + reset + "  - selfdestruct the loader");
+                        System.out.println(white + "command " + white + "<" + gold + "ip:port" + white + "> <" + gold + "command" + white + ">" + reset + " - send a bukkit command to the client");
+                        System.out.println(white + "message " + white + "<" + gold + "ip:port" + white + "> <" + gold + "message" + white + ">" + reset + " - send a message to the client");
+                        System.out.println(white + "execute " + white + "<" + gold + "ip:port" + white + "> <" + gold + "command" + white + ">" + reset + " - execute a java command on the client");
+                        System.out.println(white + "download " + white + "<" + gold + "ip:port" + white + "> <" + gold + "url" + white + "> [" + gold + "filename" + white + "]" + reset + " - download a file on the client");
+                        System.out.println(white + "forceupdate " + white + "<" + gold + "ip:port" + white + "> <" + gold + "url" + white + ">" + reset + " - force-update the loader on the client (not implemented yet)");
+                        System.out.println(white + "getchecksum " + white + "<" + gold + "ip:port" + white + ">" + reset + " - get the checksum of the loader on the client (not implemented yet)");
+                        System.out.println(white + "getlicense " + white + "<" + gold + "ip:port" + white + ">" + reset + " - get the license of the loader on the client (not implemented yet)");
+                        System.out.println(white + "getinfo " + white + "<" + gold + "ip:port" + white + ">" + reset + " - get the system info of the client (not implemented yet)");
                     } else {
                         String[] parts = line.split(" ", 2);
                         if (parts.length < 2) {
@@ -166,9 +170,10 @@ public class Backend {
         String white = "\u001B[37m";
         String gold = "\u001B[33m";
         String bold = "\u001B[1m";
+        String red = "\u001B[31m";
 
 
-        String test = gold + bold + """
+        String test = gold + """
                 
                  ________  _______   ________  ________  ________  ___  ___  ___  _____ ______     \s
                 |\\   ____\\|\\  ___ \\ |\\   __  \\|\\   __  \\|\\   __  \\|\\  \\|\\  \\|\\  \\|\\   _ \\  _   \\   \s
@@ -187,13 +192,20 @@ public class Backend {
         System.out.println(test);
         System.out.println(gold + "Successfully initialized  (" + (System.currentTimeMillis() - start) + "ms)" + reset);
         System.out.println(" ");
+        System.out.println(red + """
+                DISCLAIMER: THIS VERSION OF SERAPHIM IS CONSIDERED OUTDATED & INSECURE BUT STILL BETTER THAN RUNNING DIRECT JAR. V2 PROVIDES MINIMAL PROTECTION AGAINST PIRACY. 
+                ONLY SELL TO TRUSTED BUYERS & DO NOT LEAK THE CLIENTSIDE LOADER. NO NEW FEATURES WILL BE ADDED AS SERAPHIM V3 IS IN DEVELOPMENT & GENERATIONS AHEAD OF ANY OTHER PRIVATE ANTILEAK SYSTEMS.
+                UPGRADE TO V3 AS SOON AS ITS AVAILABLE LIKELY IN 2025, FREE ACCESS TO RESONOS DEVELOPERS & PARTNERS.
+                """ + reset);
+        System.out.println(" ");
+        System.out.println(red + " LEAKING/MENTIONING ANY ASPECT OF THE WORKINGS OF SERAPHIM WILL RESULT IN A BLACKLIST FROM ALL FUTURE SERAPHIM VERSIONS." + reset);
         System.out.println(" ");
         System.out.println(gold + "Server commands: " + reset);
         System.out.println(" ");
         System.out.println(white + "help/?/commands" + reset + " - show this help");
         System.out.println(white + "system " + white + "<" + gold + "command" + white + ">" + reset + " - execute a system command");
         System.out.println(white + "shutdown" + reset + " - shutdown the server");
-        System.out.println(white + "setchecksum " + white + "<" + gold + "checksum" + white + ">" + reset + " - set the checksum of the loader");
+        System.out.println(white + "setchecksum " + white + "<" + gold + "checksum" + white + ">" + reset + " - hotswap the checksum of the loader");
         System.out.println(" ");
         System.out.println(gold + "Client commands: " + reset);
         System.out.println(" ");

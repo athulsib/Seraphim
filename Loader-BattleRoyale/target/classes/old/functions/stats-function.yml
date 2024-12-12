@@ -1,0 +1,9 @@
+unique-id: stats
+
+right-click:
+  actions:
+    - "menu: stats-menu"
+
+left-click:
+  actions:
+    - "menu: stats-menu"

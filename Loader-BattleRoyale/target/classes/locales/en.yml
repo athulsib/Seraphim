@@ -1,0 +1,160 @@
+# English Locale for Civilization Royale
+# Defines all user-facing messages and prefixes for different game systems.
+
+# Prefix Configuration
+prefix:
+  main: "&#FB7E08&lᴄ&#F9810E&lɪ&#F78414&lᴠ&#F5881A&lɪ&#F38B20&lʟ&#F18E26&lɪ&#EF912C&lᴢ&#ED9532&lᴀ&#EB9838&lᴛ&#E99B3F&lɪ&#E69E45&lᴏ&#E4A14B&lɴ &#E0A857&lʀ&#DEAB5D&lᴏ&#DCAE63&lʏ&#DAB269&lᴀ&#D8B56F&lʟ&#D6B875&lᴇ &8➟"  # Main plugin prefix displayed for general messages
+  party: "&#A908FB&lᴘ&#A406FC&lᴀ&#9F04FD&lʀ&#9902FE&lᴛ&#9400FF&lʏ &8➟" # Prefix for party related messages.
+  game: "&#088FFB&lɢ&#2C94EF&lᴀ&#519AE2&lᴍ&#759FD6&lᴇ &8➟"  # Prefix for in-game messages related to gameplay
+  matchmaker: "&#FBCD08&lᴍ&#FAC808&lᴀ&#F8C308&lᴛ&#F7BD08&lᴄ&#F6B808&lʜ&#F4B309&lᴍ&#F3AE09&lᴀ&#F2A809&lᴋ&#F0A309&lᴇ&#EF9E09&lʀ &8➟" # Prefix for matchmaking message.
+  death: "&#FB0808&lᴇ&#FA0808&lʟ&#F90808&lɪ&#F70808&lᴍ&#F60808&lɪ&#F50909&lɴ&#F40909&lᴀ&#F30909&lᴛ&#F10909&lɪ&#F00909&lᴏ&#EF0909&lɴ &8➟" # Prefix for player death messages in a game.
+  arena: "&#08FB67&lᴀ&#0CF05C&lʀ&#0FE550&lᴇ&#13DA45&lɴ&#16CF39&lᴀ &8➟"  # Prefix for messages related to arena management
+  error: "&#FB082F&lᴇ&#F80836&lʀ&#F5093D&lʀ&#F20943&lᴏ&#EF094A&lʀ &8➟"  # Prefix for error messages to alert players of issues
+  system: "&#6E08FB&lꜱ&#6908F9&lʏ&#6508F6&lꜱ&#6009F4&lᴛ&#5C09F1&lᴇ&#5709EF&lᴍ &8➟"  # Prefix for system or admin-level messages
+
+# Matchmaker Configuration
+matchmaking:
+  title: # Exclusive title feature for matchmaking
+    enabled: true
+    content: "&#FFD700&lᴍᴀᴛᴄʜᴍᴀᴋɪɴɢ"
+  subtitle: # Exclusive subtitle feature for matchmaking
+    enabled: true
+    content: "&#CBC3E3ꜰɪɴᴅɪɴɢ ᴀ ᴍᴀᴛᴄʜ ꜰᴏʀ ʏᴏᴜ"
+  message:
+    wait: "&#90EE90ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ! ꜰɪɴᴅɪɴɢ ᴀ ᴍᴀᴛᴄʜ ꜰᴏʀ ʏᴏᴜ."
+    found: "&#90EE90ᴍᴀᴛᴄʜ ꜰᴏᴜɴᴅ! ʏᴏᴜ ᴀʀᴇ ɴᴏᴡ ᴊᴏɪɴɪɴɢ."
+    failed: "&#FF0000ᴜɴᴀʙʟᴇ ᴛᴏ ꜰɪɴᴅ ᴀɴʏ ᴀᴠᴀɪʟᴀʙʟᴇ ᴍᴀᴛᴄʜ, ᴛʀʏ ᴀɢᴀɪɴ ʟᴀᴛᴇʀ!"
+
+# Game Messages Configuration
+game:
+  join: "&a{player} have joined the game!"                 # Message displayed when a player joins a game
+  leave: "&e{player} have left the game."                  # Message displayed when a player leaves a game
+  already_joined: "&cYou are already in this game!"        # Message displayed if a player tries to join twice
+  victory: "&6&l{player} has won the game!"                # Message announcing the winner of the game
+  start: "&a&lThe game has started!"                       # Message indicating that the game has begun
+  starting: "&eGame starting in {time} seconds!"           # Countdown message before game start
+  spectator: "&cYou are now spectating! Use your items to navigate."
+  player_stats: # Displays player statistics at the end of a game or upon request
+    - ""
+    - "<center>&#64FB08&lʏ&#60FA08&lᴏ&#5BF908&lᴜ&#57F808&lʀ &#4FF708&lꜱ&#4AF608&lᴛ&#46F509&lᴀ&#42F409&lᴛ&#3DF309&lɪ&#39F209&lꜱ&#35F209&lᴛ&#31F109&lɪ&#2CF009&lᴄ&#28EF09&lꜱ</center>"                    # Header for player stats section
+    - ""
+    - "&fVictories: &7%cr_wins%"                       # Displays the number of player victories
+    - ""
+    - "&fLosses: &7%cr_losses%"                        # Displays the number of player victories
+    - ""
+    - "&fLevel: &7%cr_level%"                          # Displays the number of player victories
+    - ""
+    - "&fGames Played: &7%cr_game_played%"             # Displays the number of games played
+    - ""
+    - "&fKills: &7%cr_kills%"                          # Displays the total kills by the player
+    - ""
+  winners: # Broadcasts Winners of a game
+    - ""
+    - "<center>&#64FB08&lᴄ&#60FA08&lᴏ&#5BF908&lɴ&#57F808&lɢ&#53F808&lʀ&#4FF708&lᴀ&#4AF608&lᴛ&#46F509&lᴜ&#42F409&lʟ&#3DF309&lᴀ&#39F209&lᴛ&#35F209&lɪ&#31F109&lᴏ&#2CF009&lɴ&#28EF09&lꜱ</center>" # Header of the broadcast
+    - ""
+    - "<center>&f%players%</center>" # List of winners usernames
+    - ""
+    - "<center>&7You've absolutely mastered this game, outplaying every opponent and showcasing impressive skill, strategy, and precision at every turn!</center>" # Appreciation
+    - ""
+
+# Party Messages Configuration
+party:
+  member_joined: "&a%s has joined the party!"
+  member_left: "&c%s has left the party!"
+  disbanded: "&cParty has been disbanded!"
+  promoted: "&a%s has been promoted to party leader!"
+  leader_required: "&cOnly the party leader can do this!"
+  chat_enabled: "&aParty chat enabled. Your messages will go to party chat."
+  chat_disabled: "&eParty chat disabled. You are now in global chat."
+  not_in_party: "&cYou are not in a party!"
+  player_not_in_party: "&c%s is not in your party!"
+  no_invite: "&cYou haven't been invited to any party!"
+  creation_failed: "&cFailed to create the party."
+  created: "&aParty created successfully!"
+  already_member: "&cYou are already in a party!"
+  no_party_found: "&cThe player doesn't have a party!"
+  invite_sent: "&aInvitation sent to %s."
+  you_left: "&cYou have left the party"
+  you_are_leader: "&aYou are now the party leader!"
+  no_members: "&cNo other members"
+  cant_kick_self: "&cYou cannot kick yourself from the party!"
+  cant_invite_self: "&cYou cannot invite yourself to the party!"
+  player_already_member: "&cThis player is already in your party!"
+  already_invited: "&cThis player has already been invited to the party!"
+  full: "&cThe party is full!"
+  invite_expired: "&cThe party invite has expired"
+  already_leader: "&CYou are already the party leader!"
+  invited: "&aYou have been invited to join %s's party!"
+  member_kicked: "&c%s has been kicked from the party."
+  you_were_kicked: "&cYou were kicked from the party."
+  target_already_in_party: "&c%s is already in a party!"
+  chat_format: "&#A908FB&lᴘ&#A406FC&lᴀ&#9F04FD&lʀ&#9902FE&lᴛ&#9400FF&lʏ &8➟&r %s"
+  info_header: "&6Party Information"
+  leader_info: "&aLeader: %s"
+  members_info: "&7Members: %s"
+  member_count: "&7Total Members: %d"
+
+# Arena Messages Configuration
+arena:
+  create: "&aArena &e{name} &ahas been created successfully!" # Message for successful arena creation
+  exists: "&cAn arena with that name already exists!"         # Error if an arena name is already in use
+  not_found: "&cArena not found!"                             # Error if a specified arena does not exist
+  in_game: "&cThis arena is currently in a game!"             # Error if trying to modify an arena in use
+  list: "&eAvailable Arenas: &f{arenas}"                      # Lists all available arenas
+  no_empty: "&cNo empty arenas available!"                    # Message if no empty arenas are available
+
+# Death Messages Configuration
+death:
+  # Player vs Player deaths
+  kill: "&c{victim} &7was slain by &c{killer}"
+  bow: "&c{victim} &7was shot by &c{killer}"
+  void: "&c{victim} &7was thrown into the void by &c{killer}"
+  fall: "&c{victim} &7was knocked off a high place by &c{killer}"
+  fireball: "&c{victim} &7was fireballed by &c{killer}"
+  trident: "&c{victim} &7was impaled by &c{killer}"
+  explosion: "&c{victim} &7was blown up by &c{killer}"
+
+  # Environmental deaths
+  generic: "&c{victim} &7died"
+  fire: "&c{victim} &7burned to death"
+  lava: "&c{victim} &7tried to swim in lava"
+  drown: "&c{victim} &7drowned"
+  suffocate: "&c{victim} &7suffocated"
+  fall_alone: "&c{victim} &7fell from a high place"
+  starve: "&c{victim} &7starved to death"
+  cactus: "&c{victim} &7was pricked to death"
+  void_alone: "&c{victim} &7fell into the void"
+  lightning: "&c{victim} &7was struck by lightning"
+  magic: "&c{victim} &7was killed by magic"
+  poison: "&c{victim} &7was poisoned"
+  wither: "&c{victim} &7withered away"
+  anvil: "&c{victim} &7was squashed by a falling anvil"
+
+  # Special deaths
+  firework: "&c{victim} &7went off with a bang by &c{killer}"
+  thorns: "&c{victim} &7was killed trying to hurt &c{killer}"
+  falling_block: "&c{victim} &7was squashed by a falling block"
+  freeze: "&c{victim} &7froze to death"
+  cramming: "&c{victim} &7was squished too much"
+  wall: "&c{victim} &7suffocated in a wall"
+  fly_wall: "&c{victim} &7experienced kinetic energy"
+  dragon_breath: "&c{victim} &7was roasted in dragon breath"
+
+# Error Messages Configuration
+error:
+  no_permission: "&cYou don't have permission to do that!"       # Permission error for restricted actions
+  player_only: "&cOnly players can execute this command!"        # Error for players only command
+  unknown_game_mode: "&cInvalid game mode type!"
+  invalid_number: "&cPlease enter a valid number!"               # Error for invalid number input
+  invalid_params: "&cInvalid parameters! Usage: {usage}"         # Error for incorrect command usage
+  player_not_found: "&cPlayer not found!"                        # Error if specified player does not exist
+  team_init: "&cFailed to initialize teams!"                     # Error for team initialization issues
+  team_assign: "&cFailed to assign teams!"                       # Error for issues assigning players to teams
+  join_game: "&cError joining game: {reason}"                    # Error when a player can't join a game, with reason
+  not_playing: "&cYou're not currently not playing!"
+
+# System Messages Configuration
+system:
+  lobby_set: "&aMain lobby location has been set!"               # Confirmation for setting main lobby location
+  waiting_lobby_set: "&aWaiting lobby location has been set!"    # Confirmation for setting waiting lobby location
+  reload: "&aConfiguration reloaded successfully!"               # Confirmation for successful config reload

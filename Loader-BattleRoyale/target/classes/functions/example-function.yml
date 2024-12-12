@@ -1,0 +1,286 @@
+# Unique Identifier for the Function
+# This unique identifier is used internally by the plugin to distinguish and manage this specific function configuration.
+# It allows the plugin to reference and execute the associated actions for this function when triggered by events.
+unique-id: example-function
+
+# Event-Driven Actions Configuration
+# This section defines the actions to be performed when certain events are triggered by interactions with the item which has this function executor.
+# Each event key corresponds to a specific player action, such as right-clicking or dropping the item.
+# The 'actions' list under each event key contains a series of commands or actions that will be executed in sequence.
+
+# Actions for Wear Event
+# These actions are triggered when the player wears the item which has this function executor.
+wear:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have equipped the item!".
+    - "execute-command:@player: /say You have equipped the item!"
+    # Apply Potion Effect to Player
+    # This action will apply a Speed potion effect to the player, lasting for 60 seconds (1200 ticks) at level 1.
+    # The player will receive increased movement speed while this effect is active.
+    - "apply-potion:@player: SPEED 1200 1"
+
+# Actions for Unwear Event
+# These actions are triggered when the player removes the item which has this function executor.
+unwear:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have removed the item!".
+    - "execute-command:@player: /say You have removed the item!"
+    # Apply Potion Effect to Player
+    # This action will apply a Slowness potion effect to the player, lasting for 30 seconds (600 ticks) at level 1.
+    # The player will experience reduced movement speed while this effect is active.
+    - "apply-potion:@player: SLOW 600 1"
+
+# Actions for Block Break Event
+# These actions are triggered when the player breaks a block while holding the item which has this function executor.
+block_break:
+  actions:
+    # Give Item to Player
+    # This action will grant the player one GOLDEN_APPLE item.
+    # The item will appear directly in the player's inventory.
+    - "give-item:@player: GOLDEN_APPLE 1"
+    # Play Sound to Player
+    # This action will play the specified sound ("ENTITY_EXPERIENCE_ORB_PICKUP") to the player who broke the block.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ENTITY_EXPERIENCE_ORB_PICKUP 1 1"
+
+# Actions for Book Signed Event
+# These actions are triggered when the player signs a book while holding the item which has this function executor.
+book-signed:
+  actions:
+    # Execute Console Command
+    # This action will run the specified command as the server console.
+    # The command executed will broadcast a congratulatory message for signing the book.
+    - "execute-command:@console: /say Congratulations on signing the book!"
+    # Give Item to Player
+    # This action will grant the player one ENCHANTED_BOOK item.
+    # The item will appear directly in the player's inventory.
+    - "give-item:@player: ENCHANTED_BOOK 1"
+
+# Actions for Book Edit Event
+# These actions are triggered when the player edits a book while holding the item which has this function executor.
+book-edit:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You are editing a book!".
+    - "execute-command:@player: /say You are editing a book!"
+    # Play Sound to Player
+    # This action will play the specified sound ("ENTITY_BOOK_PAGE_TURN") to the player who edited the book.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ENTITY_BOOK_PAGE_TURN 1 1"
+
+# Actions for Book Open Event
+# These actions are triggered when the player opens a book while holding the item which has this function executor.
+book-open:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have opened a book!".
+    - "execute-command:@player: /say You have opened a book!"
+    # Play Sound to Player
+    # This action will play the specified sound ("ENTITY_BOOK_PAGE_TURN") to the player who opened the book.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ENTITY_BOOK_PAGE_TURN 1 1"
+
+# Actions for Bow Shot Event
+# These actions are triggered when the player shoots an arrow using a bow while holding the item which has this function executor.
+bow-shot:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You shot an arrow!".
+    - "execute-command:@player: /say You shot an arrow!"
+    # Apply Potion Effect to Player
+    # This action will apply a Strength potion effect to the player, lasting for 30 seconds (600 ticks) at level 2.
+    # The player will receive increased damage output while this effect is active.
+    - "apply-potion:@player: INCREASE_DAMAGE 600 2"
+
+# Actions for Bucket Empty Event
+# These actions are triggered when the player empties a bucket while holding the item which has this function executor.
+bucket-empty:
+  actions:
+    # Play Sound to Player
+    # This action will play the specified sound ("ITEM_BUCKET_EMPTY") to the player who emptied the bucket.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ITEM_BUCKET_EMPTY 1 1"
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "Your bucket is now empty!".
+    - "execute-command:@player: /say Your bucket is now empty!"
+
+# Actions for Bucket Fill Event
+# These actions are triggered when the player fills a bucket while holding the item which has this function executor.
+bucket-fill:
+  actions:
+    # Play Sound to Player
+    # This action will play the specified sound ("ITEM_BUCKET_FILL") to the player who filled the bucket.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ITEM_BUCKET_FILL 1 1"
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have filled the bucket!".
+    - "execute-command:@player: /say You have filled the bucket!"
+
+# Actions for Attack Event
+# These actions are triggered when the player attacks another entity while holding the item which has this function executor.
+attack:
+  actions:
+    # Apply Potion Effect to Target
+    # This action will apply a Weakness potion effect to the target entity, lasting for 10 seconds (200 ticks) at level 1.
+    # The target will deal reduced damage while this effect is active.
+    - "apply-potion:@target: WEAKNESS 200 1"
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have attacked a target!".
+    - "execute-command:@player: /say You have attacked a target!"
+
+# Actions for Kill Event
+# These actions are triggered when the player kills another entity while holding the item which has this function executor.
+kill:
+  actions:
+    # Give Item to Player
+    # This action will grant the player one DIAMOND item.
+    # The item will appear directly in the player's inventory.
+    - "give-item:@player: DIAMOND 1"
+    # Play Sound to Player
+    # This action will play the specified sound ("ENTITY_PLAYER_LEVELUP") to the player who killed the entity.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ENTITY_PLAYER_LEVELUP 1 1"
+
+# Actions for Right-Click Event
+# These actions are triggered when the player right-clicks while holding the item which has this function executor.
+right-click:
+  actions:
+    # Execute Console Command
+    # This action will run the specified command as the server console.
+    # The command executed will broadcast a message saying "You have unleashed the power of the sword!".
+    - "execute-command:@console: /say You have unleashed the power of the sword!"
+    # Give Item to Player
+    # This action will grant the player one DIAMOND item.
+    # The item will appear directly in the player's inventory.
+    - "give-item:@player: DIAMOND 1"
+    # Apply Potion Effect to Player
+    # This action will apply a Strength potion effect to the player, lasting for 30 seconds (600 ticks) at level 1.
+    # The player will receive increased damage output while this effect is active.
+    - "apply-potion:@player: INCREASE_DAMAGE 600 1"
+
+# Actions for Right-Click Shift Event
+# These actions are triggered when the player shift-right-clicks while holding the item which has this function executor.
+right-click-shift:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have shift-right-clicked with your offhand!".
+    - "execute-command:@player: /say You have shift-right-clicked with your offhand!"
+    # Apply Potion Effect to Player
+    # This action will apply an Invisibility potion effect to the player, lasting for 10 seconds (200 ticks) at level 1.
+    # The player will become invisible while this effect is active.
+    - "apply-potion:@player: INVISIBILITY 200 1"
+
+# Actions for Left-Click Event
+# These actions are triggered when the player left-clicks while holding the item which has this function executor.
+left-click:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will grant the player an Iron Pickaxe.
+    - "execute-command:@player: /give %player_name% minecraft:iron_pickaxe 1"
+    # Apply Potion Effect to Player
+    # This action will apply a Resistance potion effect to the player, lasting for 15 seconds (300 ticks) at level 2.
+    # The player will receive increased protection while this effect is active.
+    - "apply-potion:@player: RESISTANCE 300 2"
+
+# Actions for Left-Click Shift Event
+# These actions are triggered when the player shift-left-clicks while holding the item which has this function executor.
+left-click-shift:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have performed a shift-left-click!".
+    - "execute-command:@player: /say You have performed a shift-left-click!"
+    # Apply Potion Effect to Player
+    # This action will apply a Night Vision potion effect to the player, lasting for 20 seconds (400 ticks) at level 1.
+    # The player will be able to see in the dark while this effect is active.
+    - "apply-potion:@player: NIGHT_VISION 400 1"
+
+# Actions for Interact Offhand Right Event
+# These actions are triggered when the player right-clicks with their offhand while holding the item which has this function executor.
+interact-offhand.right:
+  actions:
+    # Play Sound to Player
+    # This action will play the specified sound ("ENTITY_EXPERIENCE_ORB_PICKUP") to the player who interacted with their offhand.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ENTITY_EXPERIENCE_ORB_PICKUP 1 1"
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have right-clicked with your offhand!".
+    - "execute-command:@player: /say You have right-clicked with your offhand!"
+
+# Actions for Interact Offhand Right Shift Event
+# These actions are triggered when the player shift-right-clicks with their offhand while holding the item which has this function executor.
+interact-offhand.right-shift:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have shift-right-clicked with your offhand!".
+    - "execute-command:@player: /say You have shift-right-clicked with your offhand!"
+    # Apply Potion Effect to Player
+    # This action will apply an Invisibility potion effect to the player, lasting for 10 seconds (200 ticks) at level 1.
+    # The player will become invisible while this effect is active.
+    - "apply-potion:@player: INVISIBILITY 200 1"
+
+# Actions for Interact Offhand Left Event
+# These actions are triggered when the player left-clicks with their offhand while holding the item which has this function executor.
+interact-offhand.left:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will grant the player one Ender Pearl.
+    - "give-item:@player: ENDER_PEARL 1"
+    # Play Sound to Player
+    # This action will play the specified sound ("ENTITY_ITEM_PICKUP") to the player who interacted with their offhand.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ENTITY_ITEM_PICKUP 1 1"
+
+# Actions for Interact Offhand Left Shift Event
+# These actions are triggered when the player shift-left-clicks with their offhand while holding the item which has this function executor.
+interact-offhand.left-shift:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have shift-left-clicked with your offhand!".
+    - "execute-command:@player: /say You have shift-left-clicked with your offhand!"
+    # Apply Potion Effect to Player
+    # This action will apply a Water Breathing potion effect to the player, lasting for 30 seconds (600 ticks) at level 1.
+    # The player will be able to breathe underwater while this effect is active.
+    - "apply-potion:@player: WATER_BREATHING 600 1"
+
+# Actions for Eat Event
+# These actions are triggered when the player eats an item while holding the item which has this function executor.
+eat:
+  actions:
+    # Play Sound to Player
+    # This action will play the specified sound ("ENTITY_PLAYER_BURP") to the player who ate the item.
+    # The sound will be played at full volume (1.0) and normal pitch (1.0).
+    - "play-sound:@player: ENTITY_PLAYER_BURP 1 1"
+    # Apply Potion Effect to Player
+    # This action will apply a Regeneration potion effect to the player, lasting for 15 seconds (300 ticks) at level 1.
+    # The player will recover health more quickly while this effect is active.
+    - "apply-potion:@player: REGENERATION 300 1"
+
+# Actions for Pickup Event
+# These actions are triggered when the player picks up an item while holding the item which has this function executor.
+pickup:
+  actions:
+    # Execute Player Command
+    # This action will run the specified command as the player who triggered the event.
+    # The command executed will broadcast a message saying "You have picked up an item!".
+    - "execute-command:@player: /say You have picked up an item!"
+    # Apply Potion Effect to Player
+    # This action will apply a Luck potion effect to the player, lasting for 10 minutes (12000 ticks) at level 1.
+    # The player will have a higher chance of finding valuable loot while this effect is active.
+    - "apply-potion:@player: LUCK 12000 1"
