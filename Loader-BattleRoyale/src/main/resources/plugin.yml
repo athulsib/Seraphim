@@ -7,14 +7,16 @@ api-version: '1.13'
 authors: [ ItsHarshXD, Athishh ]
 
 softdepend:
-  - Chunky
   - Multiverse-Core
   - MatrixGliders
   - ItemsAdder
   - HeadDatabase
   - PlaceholderAPI
   - voicechat
-  - Oraxen
+  - Nexo
+  - ExecutableItems
+  - SCore
+
 
 permissions:
   civilizationroyale.command.*:
