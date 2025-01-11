@@ -158,6 +158,27 @@ loader which does the rest of the checks & loads rust loader.
 
 - make different versions of clientside & configurable backend in order to support general java applications & tap into a larger market.
 
+### JVM Whitelisting 
+A planned security feature in which the server will only accept connections from a specific JVM version. This is to prevent any custom JVMS
+designed to bypass security or dump classes.
+
+This is however, a pretty "heavy" security feature in the sense it can take a little bit of time to verify all of the components of the jvm.
+#### Benchmarks
+On average it takes around 1 second to verify all the components of the JVM. Which in reality isn't that bad actually.
+
+![img.png](assets/jvmw1.png)
+
+but by assuming that only files in bin directory are modified, it will take only 200ms
+
+![img.png](assets/jvmw2.png)
+
+to minimize taken time and maximize security impact, it's better to check for lib & bin directories only
+
+![img.png](assets/jvmw3.png)
+
+**_rt.jar_** seems to be the to-go file to check, but I think it's better to check all the files.
+Rt.jar is a file that contains the compiled class files for the Java Runtime environment's base. It also contains the bootstrap classes, which are the run-time classes that make up the Java platform's core API.
+
 ## Resources to look into
 - [Hypr Security Encyclopedia](https://www.hypr.com/security-encyclopedia)
 - ECDSA VS ECDH VS ECIES
