@@ -156,6 +156,8 @@ ECDH for key exchange along with aes keys, we can still add this to make it more
 simplest security checks like license, hwid, checksum then sends to server (just classes not plugin). if successful, we load the real java
 loader which does the rest of the checks & loads rust loader.
 
+- make different versions of clientside & configurable backend in order to support general java applications & tap into a larger market.
+
 ## Resources to look into
 - [Hypr Security Encyclopedia](https://www.hypr.com/security-encyclopedia)
 - ECDSA VS ECDH VS ECIES
