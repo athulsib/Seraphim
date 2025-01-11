@@ -13,6 +13,7 @@
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
+      <module name="Loader-BattleRoyale" target="21" />
       <module name="Loader-CrystalVizier" target="17" />
       <module name="Lotus" target="1.8" />
     </bytecodeTargetLevel>
