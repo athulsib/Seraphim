@@ -164,10 +164,16 @@ designed to bypass security or dump classes.
 
 This is however, a pretty "heavy" security feature in the sense it can take a little bit of time to verify all of the components of the jvm.
 
-Concern: is it even possible on most hosts to traverse the jvm directory? I'd assume they dont give access to it.
+Concern: is it even possible on most hosts to traverse the jvm directory? I'd assume they dont give access to it.\
+
 Vish- Honestly if somehow you could verify SHA checksums for popular jvm's like azul, temurin etc etc, version feels too much
 the way to approach this would be to allow people running in conventional hosts to do a checksum 
 and for custom hosts provide them with jvm ourselves? can term as a performant fork
+
+Athish- most practical solution is to have a database of checksums for popular JVMs like azul,temurin,corretto,semurin etc. and then
+ask the client to use them or ask them to provide the specific build & version details of the JVM they are using and then if it is public,
+we'll verify it for ourselves and add it to the database. Providing custom jvm is kinda pointless for just 1 plugin. its only worth it if
+we wanna run encrypted bytecode and classes.
 
 #### Benchmarks
 On average it takes around 1 second to verify all the components of the JVM. Which in reality isn't that bad actually.
