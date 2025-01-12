@@ -165,6 +165,10 @@ designed to bypass security or dump classes.
 This is however, a pretty "heavy" security feature in the sense it can take a little bit of time to verify all of the components of the jvm.
 
 Concern: is it even possible on most hosts to traverse the jvm directory? I'd assume they dont give access to it.
+Vish- Honestly if somehow you could verify SHA checksums for popular jvm's like azul, temurin etc etc, version feels too much
+the way to approach this would be to allow people running in conventional hosts to do a checksum 
+and for custom hosts provide them with jvm ourselves? can term as a performant fork
+
 #### Benchmarks
 On average it takes around 1 second to verify all the components of the JVM. Which in reality isn't that bad actually.
 
