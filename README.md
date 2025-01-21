@@ -103,6 +103,10 @@ the session key is put into system properties. (Importance of session key explai
 The actual java based loader for our plugin. Verifies session & loader checksum with the backend and then runs all Security checks
 & starts the Rust loader.
 
+Idea: Instead of sending the whole security loader as a jar, what if we send individual classes one after the other that verify one part and load the next.
+This way, even if the client tries to reverse the loader, they will only get one part of the security loader. Let's say they fail checksum verification (first part),
+then they wont even have the rest of the security checks to reverse, they wont know what other checks are there to prepare for them. (consult with devs)
+
 #### Checks:
 **Pre:**
   - Verify Session key
