@@ -1,0 +1,13 @@
+dependencies {
+    implementation 'com.github.oshi:oshi-core:6.6.5'
+}
+
+tasks.register('stageJar', Jar) {
+    archiveClassifier = 'stage'
+    from sourceSets.main.output
+    dependsOn configurations.runtimeClasspath
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

@@ -1,0 +1,8 @@
+rootProject.name = 'seraphim'
+
+include 'preloader'
+include 'runtimes:pre-security'
+include 'runtimes:post-security'
+include 'security'
+include 'examples:paper-plugin'
+include 'examples:generic-app'
