@@ -126,6 +126,8 @@ Build, control plane, identity pins, and a release upload are in the [setup guid
 
 Dashboard, teams, and licenses are [Lukittu](https://github.com/KasperiP/lukittu), forked as [athulsib/lukittu-srph](https://github.com/athulsib/lukittu-srph).
 
+Logo image: [Jonas Pfeiffer](https://www.jopfe.com/)
+
 ## Review
 *Can I use this as a ready for production DRM system?*
 - No, you are free to use this however you wish, however this version is incomplete, there are still missing features such as linux support for native side, bukkit load, proper obfuscation support for stages. I have moved development to a different version and no longer work on v3, however I have made it easier for you with the given docs.
