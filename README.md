@@ -25,7 +25,7 @@ runtime-pre          TLS 1.3, X25519, AES-256-GCM
     |
 security checks      one class at a time, scored on the server
     |
-native prologue      product key unwrapped in native memory
+native prologue      C prologue, Rust stub. product key in native memory
     |
 product jar          defined in memory, watermarked per license
     |
@@ -52,9 +52,9 @@ One class at a time. The server sends a class, reads the result, and chooses the
 
 **Working.** Scored events include a debugger sample other than zero, a prologue digest mismatch, a changed preloader, a Java agent, a honeypot host in the bait, and a missed heartbeat. Weight 100 revokes and names the cause. A heartbeat lease is recorded only when no earlier cause is already set, so a checksum mismatch stays a checksum mismatch. An IP or hardware blacklist is a hard deny.
 
-### Native prologue
+### Native (C/Rust)
 
-After the checks, the server sends one runtime-post jar and one sealed Windows image. The jar is exactly `NativeEntry.class` and `stub/windows-x86_64.dll`. Java forwards the image. It does not decrypt it.
+After the checks, the server sends one runtime-post jar and one sealed Windows image. The prologue is C. The runtime-post jar is exactly `NativeEntry.class` and `stub/windows-x86_64.dll`. `NativeEntry` is the Java handoff. The DLL is a Rust JNI stub. Java forwards the sealed image. It does not decrypt it.
 
 **Working.** The prologue does its own authenticated `POST /seraphim/native`, unwraps the product key in native memory, decrypts the body, and wipes the plaintext after `ProductLoader` returns. The product key is not a Java field. Windows delivery requires `seraphim.windowsAllowed` on the license.
 
