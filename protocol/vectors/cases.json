@@ -1,0 +1,10 @@
+[
+  { "name": "valid-walk", "expect": "Running" },
+  { "name": "replayed-token", "expect": "replayed-token" },
+  { "name": "skipped-stage", "expect": "skipped-stage" },
+  { "name": "bad-signature", "expect": "bad-token" },
+  { "name": "full-seat", "expect": "HWID_LIMIT_REACHED" },
+  { "name": "windows-metadata-absent", "expect": "windows-not-allowed" },
+  { "name": "distinct-session-keys", "expect": "other-key-rejected" },
+  { "name": "heartbeat-disable", "expect": "disable" }
+]

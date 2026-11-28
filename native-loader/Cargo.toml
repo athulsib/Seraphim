@@ -1,0 +1,24 @@
+[package]
+name = "seraphim-native"
+# On a Windows gnu host without dlltool: cargo +stable-x86_64-pc-windows-msvc test
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "seraphim_native"
+crate-type = ["rlib"]
+
+[dependencies]
+aes-gcm = "0.10"
+hkdf = "0.12"
+rustls = "0.23"
+sha2 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[profile.release]
+lto = true
+strip = true
+panic = "abort"

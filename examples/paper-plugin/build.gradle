@@ -1,0 +1,16 @@
+repositories {
+    maven { url 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+    implementation project(':preloader')
+    compileOnly 'io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT'
+}
+
+tasks.named('jar', Jar) {
+    dependsOn project(':preloader').tasks.named('classes')
+    from(project(':preloader').sourceSets.main.output)
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'me/athishh/seraphim/example/paper/ProtectedEntry.class'
+    exclude 'me/athishh/seraphim/example/paper/SampleListener.class'
+}
